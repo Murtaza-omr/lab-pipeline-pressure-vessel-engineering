@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-mz-theme="network">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LAB 68 — Pipeline &amp; Pressure Vessel Engineering Lab | مختبر هندسة خطوط الأنابيب وأوعية الضغط — المطور مرتضى</title>
+<meta name="description" content="Interactive bilingual university lab: pipe wall stress (thin & Lamé), Darcy–Weisbach/Colebrook hydraulics and pump operating point, water hammer, thermal expansion, pressure-vessel heads, external-pressure buckling, educational PSV and flange bolts, fatigue/Paris crack growth, strict CSV. Educational only — simplified models labelled, not design or code compliance. By المطور مرتضى / Developer Mortada.">
+<style>
+:root{--bg:#040a17;--bg2:#081426;--card:rgba(13,27,48,.78);--card2:rgba(17,36,63,.85);--line:rgba(56,189,248,.22);--txt:#e8f3ff;--mut:#9db8d6;--em:#34d399;--sky:#38bdf8;--vio:#a78bfa;--amber:#fbbf24;--red:#f87171;--r:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1100px 600px at 85% -10%,rgba(56,189,248,.16),transparent 60%),radial-gradient(900px 550px at 5% 0%,rgba(167,139,250,.14),transparent 60%),linear-gradient(180deg,var(--bg),var(--bg2) 55%,#03070f);color:var(--txt);font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.65;overflow-x:hidden}
+#mzCanvas{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55}
+#mzGlow{position:fixed;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(52,211,153,.16),transparent 65%);pointer-events:none;z-index:0;transform:translate(-50%,-50%)}
+#mzScroll{position:fixed;top:0;inset-inline-start:0;height:4px;width:0;background:linear-gradient(90deg,var(--em),var(--sky),var(--vio));z-index:60}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:14px 14px 90px}
+nav{position:sticky;top:8px;z-index:50;display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:rgba(8,20,38,.82);backdrop-filter:blur(14px) saturate(1.4);border:1px solid var(--line);border-radius:16px;padding:9px 12px;box-shadow:0 10px 34px rgba(0,0,0,.45)}
+nav .brand{font-weight:800;letter-spacing:.4px;background:linear-gradient(90deg,var(--em),var(--sky),var(--vio));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav a{color:var(--mut);text-decoration:none;font-size:.86rem;padding:4px 9px;border-radius:999px;border:1px solid transparent}
+nav a:hover{color:var(--txt);border-color:var(--line);background:rgba(56,189,248,.08)}
+#langBtn{margin-inline-start:auto;cursor:pointer;border:1px solid var(--line);background:linear-gradient(90deg,rgba(52,211,153,.18),rgba(56,189,248,.18));color:var(--txt);border-radius:999px;padding:6px 16px;font-weight:700}
+.hero{position:relative;margin-top:16px;border-radius:24px;padding:2px;background:conic-gradient(from var(--mz-ang,0deg),var(--em),var(--sky),var(--vio),var(--em));animation:mzspin 9s linear infinite}
+@property --mz-ang{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes mzspin{to{--mz-ang:360deg}}
+.hero-in{background:rgba(6,15,30,.94);border-radius:22px;padding:22px 20px 16px;overflow:hidden}
+.lab-tag{display:inline-block;font-size:.8rem;font-weight:800;letter-spacing:1.5px;color:#06281c;background:linear-gradient(90deg,var(--em),var(--sky));border-radius:999px;padding:3px 14px}
+h1{margin:10px 0 4px;font-size:clamp(1.7rem,5.4vw,3rem);line-height:1.25;background:linear-gradient(90deg,var(--em),var(--sky),var(--vio),var(--em));background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:mzflow 7s linear infinite;filter:drop-shadow(0 0 14px rgba(56,189,248,.25))}
+@keyframes mzflow{to{background-position:220% 0}}
+.sub{color:var(--mut);margin:2px 0 8px;font-size:1.02rem}
+.credit{font-weight:800}.credit .dev{color:var(--em)}
+#heroCanvas{width:100%;height:300px;display:block;border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(10,25,47,.9),rgba(5,12,24,.95));margin-top:12px}
+.notice{margin-top:14px;border:1px solid rgba(251,191,36,.45);background:rgba(251,191,36,.08);border-radius:14px;padding:10px 14px;font-size:.93rem}
+section{scroll-margin-top:110px;margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;backdrop-filter:blur(12px) saturate(1.3);box-shadow:0 14px 40px rgba(0,0,0,.4);position:relative;overflow:hidden}
+section::before{content:"";position:absolute;top:0;inset-inline:0;height:3px;background:linear-gradient(90deg,var(--em),var(--sky),var(--vio),var(--em));background-size:220% 100%;animation:mzflow 6s linear infinite}
+h2{margin:0 0 6px;font-size:1.35rem}
+h2 .n{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--em),var(--sky));color:#04263a;font-size:1rem;margin-inline-end:8px;vertical-align:middle;animation:mzpulse 2.6s ease-in-out infinite}
+@keyframes mzpulse{0%,100%{box-shadow:0 0 0 0 rgba(52,211,153,.45)}50%{box-shadow:0 0 0 9px rgba(52,211,153,0)}}
+.lead{color:var(--mut);margin:4px 0 12px}
+.tag{display:inline-block;font-size:.74rem;font-weight:800;color:#3a2a02;background:var(--amber);border-radius:999px;padding:1px 10px;vertical-align:middle}
+.tag.edu{background:var(--vio);color:#1d103d}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:11px;margin-top:14px}
+.kpi{background:var(--card2);border:1px solid var(--line);border-radius:15px;padding:12px 13px;position:relative;overflow:hidden;animation:mzglow 3.4s ease-in-out infinite}
+.kpi:nth-child(3n){animation-delay:.7s}.kpi:nth-child(3n+1){animation-delay:1.3s}
+@keyframes mzglow{0%,100%{box-shadow:0 0 0 rgba(56,189,248,0)}50%{box-shadow:0 0 18px rgba(56,189,248,.28)}}
+.kpi::before{content:"";position:absolute;top:0;inset-inline:0;height:3px;background:linear-gradient(90deg,var(--em),var(--sky),var(--vio));background-size:220% 100%;animation:mzflow 5s linear infinite}
+.kpi .kl{font-size:.8rem;color:var(--mut)}
+.kpi .kv{font-size:1.42rem;font-weight:900;background:linear-gradient(90deg,#a7f3d0,var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent;direction:ltr;text-align:start}
+.kpi .ku{font-size:.78rem;color:var(--mut);direction:ltr;text-align:start}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:11px;margin:12px 0}
+.f label{display:block;font-size:.83rem;color:var(--mut);margin-bottom:4px}
+.f input,.f select,.f textarea{width:100%;background:rgba(4,12,24,.85);border:1px solid var(--line);border-radius:11px;color:var(--txt);padding:9px 11px;font-size:1rem;direction:ltr;text-align:start}
+.f input:focus,.f select:focus,.f textarea:focus{outline:2px solid var(--sky);border-color:transparent}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:9px;margin-top:10px}
+.rrow{background:rgba(6,16,32,.75);border:1px solid rgba(56,189,248,.14);border-radius:12px;padding:9px 12px}
+.rrow .rl{font-size:.8rem;color:var(--mut)}
+.rrow .rv{font-size:1.16rem;font-weight:800;color:#c9f7e3;direction:ltr;text-align:start}
+.rrow .rv small{color:var(--mut);font-weight:600}
+html[lang="en"] .eq-ar{display:none}.eq{direction:ltr;text-align:left;background:rgba(4,12,24,.8);border:1px dashed rgba(167,139,250,.4);border-radius:12px;padding:10px 14px;font-family:Consolas,monospace;font-size:.86rem;color:#d8ccff;margin-top:12px;overflow-x:auto;white-space:pre-wrap}
+.warn{display:none;margin-top:11px;border:1px solid rgba(248,113,113,.55);background:rgba(248,113,113,.1);border-radius:12px;padding:9px 13px;font-size:.92rem}
+.warn.on{display:block}
+.err{display:none;margin-top:11px;border:1px solid rgba(251,191,36,.6);background:rgba(251,191,36,.1);border-radius:12px;padding:9px 13px;font-size:.92rem}
+.err.on{display:block}
+canvas.chart{width:100%;height:230px;display:block;margin-top:13px;background:rgba(4,12,24,.7);border:1px solid rgba(56,189,248,.16);border-radius:14px}
+.btn{cursor:pointer;border:0;border-radius:999px;padding:10px 20px;font-weight:800;color:#04263a;background:linear-gradient(90deg,var(--em),var(--sky),var(--vio));background-size:200% 100%;animation:mzflow 5s linear infinite;position:relative;overflow:hidden;margin:4px 2px}
+.btn.ghost{background:rgba(56,189,248,.12);color:var(--txt);border:1px solid var(--line);animation:none}
+.btn::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:mzshine 3.6s ease-in-out infinite}
+@keyframes mzshine{0%,55%{left:-60%}85%,100%{left:120%}}
+.log{background:rgba(4,12,24,.8);border:1px solid rgba(56,189,248,.16);border-radius:12px;padding:10px 14px;font-size:.86rem;color:var(--mut);max-height:150px;overflow:auto;margin-top:12px}
+.log div{border-bottom:1px dashed rgba(56,189,248,.12);padding:3px 0}
+footer{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;text-align:center}
+footer a{color:var(--sky);text-decoration:none;font-weight:700}
+.refs{font-size:.9rem;color:var(--mut)}
+.refs li{margin:4px 0}
+/* Sabouna */
+#sabBtn{position:fixed;bottom:18px;inset-inline-end:18px;width:66px;height:66px;border-radius:50%;border:0;cursor:pointer;z-index:80;background:radial-gradient(circle at 32% 28%,#ffb3ab,#ef4444 45%,#991b1b 90%);box-shadow:0 10px 28px rgba(239,68,68,.5),inset 0 -8px 16px rgba(0,0,0,.35);animation:sabbob 3s ease-in-out infinite}
+@keyframes sabbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+#sabBtn .eye{position:absolute;top:22px;width:15px;height:19px;background:#fff;border-radius:50%;overflow:hidden}
+#sabBtn .eye.l{left:15px}#sabBtn .eye.r{right:15px}
+#sabBtn .pupil{position:absolute;width:7px;height:9px;background:#111827;border-radius:50%;left:4px;top:5px}
+#sabPanel{position:fixed;bottom:96px;inset-inline-end:16px;width:min(380px,calc(100vw - 32px));max-height:min(560px,calc(100dvh - 130px));display:none;flex-direction:column;background:rgba(8,20,38,.97);border:1px solid var(--line);border-radius:20px;z-index:81;box-shadow:0 24px 60px rgba(0,0,0,.6);overflow:hidden}
+#sabPanel.on{display:flex}
+.sab-head{display:flex;align-items:center;gap:10px;padding:13px 16px;background:linear-gradient(90deg,rgba(239,68,68,.22),rgba(56,189,248,.16));font-weight:900}
+.sab-head button{margin-inline-start:auto;background:none;border:0;color:var(--txt);font-size:1.15rem;cursor:pointer;min-width:44px;min-height:44px}
+#sabMsgs{padding:13px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:9px}
+.msg{max-width:88%;padding:9px 13px;border-radius:15px;font-size:.93rem;white-space:pre-wrap;word-break:break-word}
+.msg.bot{background:rgba(56,189,248,.13);border:1px solid rgba(56,189,248,.25);align-self:flex-start}
+.msg.me{background:rgba(52,211,153,.16);border:1px solid rgba(52,211,153,.3);align-self:flex-end}
+.quick{display:flex;flex-wrap:wrap;gap:6px;padding:0 13px 9px}
+.quick button{cursor:pointer;border:1px solid var(--line);background:rgba(56,189,248,.1);color:var(--txt);border-radius:999px;padding:5px 12px;font-size:.82rem}
+.sab-in{display:flex;gap:8px;padding:11px;border-top:1px solid var(--line)}
+.sab-in input{font-size:16px;flex:1;background:rgba(4,12,24,.9);border:1px solid var(--line);border-radius:999px;color:var(--txt);padding:10px 15px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:640px){#heroCanvas{height:190px}section{padding:15px;scroll-margin-top:205px}.kpi .kv{font-size:1.22rem}nav{gap:5px;padding:7px 9px}nav .brand{display:none}nav a{font-size:.8rem;padding:8px 10px;min-height:36px}#langBtn{min-height:36px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}#mzCanvas,#mzGlow{display:none}}
+</style>
+</head>
+<body>
+<div id="mzScroll"></div><canvas id="mzCanvas" aria-hidden="true"></canvas><div id="mzGlow" aria-hidden="true"></div>
+<div class="wrap">
+<nav aria-label="LAB 68">
+<span class="brand">MURTAZA ENGINEERING &amp; TECHNOLOGY LABS</span>
+<a href="#dashboard" data-ar="لوحة التحكم" data-en="Dashboard">لوحة التحكم</a>
+<a href="#m1" data-ar="جدار الأنبوب" data-en="Pipe wall">جدار الأنبوب</a>
+<a href="#m2" data-ar="الهيدروليكا" data-en="Hydraulics">الهيدروليكا</a>
+<a href="#m3" data-ar="المطرقة المائية" data-en="Water hammer">المطرقة المائية</a>
+<a href="#m4" data-ar="التمدد الحراري" data-en="Thermal">التمدد الحراري</a>
+<a href="#m5" data-ar="وعاء الضغط" data-en="Vessel">وعاء الضغط</a>
+<a href="#m6" data-ar="الانبعاج" data-en="Buckling">الانبعاج</a>
+<a href="#m7" data-ar="صمام الأمان" data-en="PSV">صمام الأمان</a>
+<a href="#m8" data-ar="الكلال" data-en="Fatigue">الكلال</a>
+<a href="#m9" data-ar="CSV صارم" data-en="Strict CSV">CSV صارم</a>
+<button id="langBtn" type="button">English</button>
+</nav>
+
+<header class="hero"><div class="hero-in">
+<span class="lab-tag">LAB 68 · MURTAZA ENGINEERING &amp; TECHNOLOGY LABS</span>
+<h1 data-ar="مختبر هندسة خطوط الأنابيب وأوعية الضغط" data-en="Pipeline &amp; Pressure Vessel Engineering Lab">مختبر هندسة خطوط الأنابيب وأوعية الضغط</h1>
+<p class="sub" data-ar="إجهاد الجدار رقيقاً وسميكاً (Lamé)، هيدروليكا دارسي–فايسباخ وكولبروك ونقطة تشغيل مضخة، مطرقة مائية، تمدد حراري ودعامات، رؤوس أوعية وفتحات، انبعاج بضغط خارجي، صمام أمان وفلنجة تعليميان، كلال ونمو شق Paris، وCSV صارم — حسابات حية من مدخلاتك." data-en="Thin- and thick-wall (Lamé) stress, Darcy–Weisbach/Colebrook hydraulics with a pump operating point, water hammer, thermal expansion and supports, vessel heads and nozzles, external-pressure buckling, educational PSV and flange bolts, fatigue and Paris crack growth, and strict CSV — live calculations from your inputs.">إجهاد الجدار رقيقاً وسميكاً (Lamé)، هيدروليكا دارسي–فايسباخ وكولبروك ونقطة تشغيل مضخة، مطرقة مائية، تمدد حراري ودعامات، رؤوس أوعية وفتحات، انبعاج بضغط خارجي، صمام أمان وفلنجة تعليميان، كلال ونمو شق Paris، وCSV صارم — حسابات حية من مدخلاتك.</p>
+<p class="credit"><span data-ar="المطور مرتضى / Developer Mortada" data-en="Developer Mortada">المطور مرتضى / Developer Mortada</span> · <span class="dev">Developer: MURTAZA</span></p>
+<canvas id="heroCanvas" role="img" aria-label="مشهد متحرك لخط أنابيب ووعاء ضغط" data-aria-ar="مشهد متحرك لخط أنابيب ووعاء ضغط" data-aria-en="Animated pipeline and pressure vessel scene"></canvas>
+<div class="notice"><strong data-ar="تعليمي فقط:" data-en="Educational only:">تعليمي فقط:</strong> <span data-ar="هذا المختبر ليس تصميماً ولا فحص مطابقة كود ولا تحجيم صمام أمان معتمداً ولا بديلاً عن مهندس مرخّص. ذُكرت ASME وAPI كمراجع تعليمية فقط. كل نموذج مبسّط موسوم صراحة داخل قسمه، والعيّنة الاصطناعية موسومة." data-en="This lab is not design, not a code-compliance check, not certified relief-valve sizing, and not a substitute for a licensed engineer. ASME and API are cited as educational references only. Every simplified model is explicitly labelled in its section, and the synthetic sample is labelled.">هذا المختبر ليس تصميماً ولا فحص مطابقة كود ولا تحجيم صمام أمان معتمداً ولا بديلاً عن مهندس مرخّص. ذُكرت ASME وAPI كمراجع تعليمية فقط. كل نموذج مبسّط موسوم صراحة داخل قسمه، والعيّنة الاصطناعية موسومة.</span></div>
+</div></header>
+
+<section id="dashboard">
+<h2><span class="n">◈</span><span data-ar="لوحة التحكم الحية — 14 مؤشراً محسوباً" data-en="Live dashboard — 14 computed KPIs">لوحة التحكم الحية — 14 مؤشراً محسوباً</span></h2>
+<p class="lead" data-ar="كل مؤشر محسوب لحظياً من مدخلات الأقسام أدناه؛ غيّر قيمة مرتبطة وستتحدث اللوحة والرسوم فوراً." data-en="Every KPI is computed live from the section inputs below; change a linked input and the dashboard and charts update immediately.">كل مؤشر محسوب لحظياً من مدخلات الأقسام أدناه؛ غيّر قيمة مرتبطة وستتحدث اللوحة والرسوم فوراً.</p>
+<div class="err" id="invalidBanner" role="alert"></div>
+<div class="kpis" id="kpiGrid"></div>
+<canvas class="chart" id="chartDash" role="img" aria-label="رسم منحنى المضخة والنظام" data-aria-ar="رسم منحنى المضخة والنظام" data-aria-en="Pump and system curves chart"></canvas>
+<div style="margin-top:12px">
+<button class="btn" id="expCsv" type="button" data-ar="تصدير CSV" data-en="Export CSV">تصدير CSV</button>
+<button class="btn" id="expJson" type="button" data-ar="تصدير JSON" data-en="Export JSON">تصدير JSON</button>
+<span id="exportStatus" role="status"></span>
+</div>
+<div class="log" id="eventLog" role="log" aria-label="سجل الأحداث" data-aria-ar="سجل الأحداث" data-aria-en="Event log"></div>
+</section>
+
+<section id="m1">
+<h2><span class="n">1</span><span data-ar="جدار الأنبوب / الوعاء — إجهاد وسماكة" data-en="Pipe / vessel wall — stress &amp; thickness">جدار الأنبوب / الوعاء — إجهاد وسماكة</span></h2>
+<p class="lead"><span data-ar="إجهاد حلقي وطولي وفون ميزس بالجدار الرقيق، وإجهادات Lamé عند السطح الداخلي للجدار السميك، وسماكة مطلوبة تعليمية" data-en="Thin-wall hoop, longitudinal and von Mises stress, Lamé stresses at the inner surface for thick wall, and an educational required thickness">إجهاد حلقي وطولي وفون ميزس بالجدار الرقيق، وإجهادات Lamé عند السطح الداخلي للجدار السميك، وسماكة مطلوبة تعليمية</span> <span class="tag edu" data-ar="تعليمي — ليس مطابقة كود" data-en="Educational — not code compliance">تعليمي — ليس مطابقة كود</span></p>
+<div class="fields">
+<div class="f"><label data-ar="ضغط داخلي P (MPa)" data-en="Internal pressure P (MPa)">ضغط داخلي P (MPa)</label><input data-k="P" type="number" step="any" value="2.5"></div>
+<div class="f"><label data-ar="نصف قطر داخلي Ri (mm)" data-en="Inner radius Ri (mm)">نصف قطر داخلي Ri (mm)</label><input data-k="Ri" type="number" step="any" value="300"></div>
+<div class="f"><label data-ar="سماكة فعلية t (mm)" data-en="Actual thickness t (mm)">سماكة فعلية t (mm)</label><input data-k="t" type="number" step="any" value="12"></div>
+<div class="f"><label data-ar="إجهاد مسموح تعليمي S (MPa)" data-en="Educational allowable S (MPa)">إجهاد مسموح تعليمي S (MPa)</label><input data-k="S" type="number" step="any" value="138"></div>
+<div class="f"><label data-ar="كفاءة وصلة E (0–1)" data-en="Joint efficiency E (0–1)">كفاءة وصلة E (0–1)</label><input data-k="Ej" type="number" step="any" value="0.85"></div>
+<div class="f"><label data-ar="بدل تآكل (mm)" data-en="Corrosion allowance (mm)">بدل تآكل (mm)</label><input data-k="corr" type="number" step="any" value="3"></div>
+<div class="f"><label data-ar="معدل تآكل (mm/سنة)" data-en="Corrosion rate (mm/year)">معدل تآكل (mm/سنة)</label><input data-k="corrRate" type="number" step="any" value="0.1"></div>
+<div class="f"><label data-ar="حد خضوع (MPa)" data-en="Yield strength (MPa)">حد خضوع (MPa)</label><input data-k="yieldS" type="number" step="any" value="355"></div>
+<div class="f"><label data-ar="مقاومة شد قصوى UTS (MPa)" data-en="Ultimate tensile strength (MPa)">مقاومة شد قصوى UTS (MPa)</label><input data-k="uts" type="number" step="any" value="490"></div>
+</div>
+<div class="res" id="res1"></div><div class="warn" id="warn1" role="status"></div>
+<div class="eq"><span class="eq-ar">بالعربي: إجهاد رقيق وLamé سميك وسماكة تعليمية وانفجار تقريبي موسوم.
+</span>Thin: σh = P·Ri/t , σl = P·Ri/(2t) , σVM = √(σh² − σhσl + σl²)
+Lamé (a=Ri, b=Ri+t): σθ(a) = P(b²+a²)/(b²−a²) , σr(a) = −P , σz = Pa²/(b²−a²) [closed ends]
+Educational required t = P·Ri/(S·E − 0.6P) + corrosion allowance  [labelled simplified/educational]
+Approx. burst (labelled simplified): Pb ≈ 2·t·UTS/(2Ri + t)</div>
+</section>
+
+<section id="m2">
+<h2><span class="n">2</span><span data-ar="هيدروليكا الخط والمضخة" data-en="Pipeline hydraulics &amp; pump">هيدروليكا الخط والمضخة</span></h2>
+<p class="lead" data-ar="دارسي–فايسباخ مع عامل احتكاك كولبروك التكراري (صفائحي 64/Re عند Re&lt;2300)، خسائر موضعية K، منحنى نظام، ونقطة تشغيل مضخة بتقاطع عددي (تنصيف)، وقدرة وطاقة وكلفة. منحنى مضخة تربيعي وK مجمّع وكفاءة ثابتة — تبسيطات موسومة." data-en="Darcy–Weisbach with iterative Colebrook friction (laminar 64/Re below Re 2300), minor losses K, a system curve, a numerically solved pump operating point (bisection), power, energy and cost. Quadratic pump curve, lumped K and constant efficiency are labelled simplifications.">دارسي–فايسباخ مع عامل احتكاك كولبروك التكراري (صفائحي 64/Re عند Re&lt;2300)، خسائر موضعية K، منحنى نظام، ونقطة تشغيل مضخة بتقاطع عددي (تنصيف)، وقدرة وطاقة وكلفة.</p>
+<div class="fields">
+<div class="f"><label data-ar="تدفق تصميم Q (m³/s)" data-en="Design flow Q (m³/s)">تدفق تصميم Q (m³/s)</label><input data-k="Q" type="number" step="any" value="0.35"></div>
+<div class="f"><label data-ar="قطر داخلي D (mm)" data-en="Inner diameter D (mm)">قطر داخلي D (mm)</label><input data-k="D" type="number" step="any" value="600"></div>
+<div class="f"><label data-ar="طول الخط L (m)" data-en="Pipe length L (m)">طول الخط L (m)</label><input data-k="L" type="number" step="any" value="5000"></div>
+<div class="f"><label data-ar="خشونة ε (mm)" data-en="Roughness ε (mm)">خشونة ε (mm)</label><input data-k="eps" type="number" step="any" value="0.045"></div>
+<div class="f"><label data-ar="كثافة ρ (kg/m³)" data-en="Density ρ (kg/m³)">كثافة ρ (kg/m³)</label><input data-k="rho" type="number" step="any" value="1000"></div>
+<div class="f"><label data-ar="لزوجة ديناميكية μ (Pa·s)" data-en="Dynamic viscosity μ (Pa·s)">لزوجة ديناميكية μ (Pa·s)</label><input data-k="mu" type="number" step="any" value="0.001"></div>
+<div class="f"><label data-ar="مجموع معاملات خسائر K" data-en="Total minor-loss K">مجموع معاملات خسائر K</label><input data-k="Kminor" type="number" step="any" value="8"></div>
+<div class="f"><label data-ar="رفع ساكن (m)" data-en="Static head (m)">رفع ساكن (m)</label><input data-k="staticH" type="number" step="any" value="25"></div>
+<div class="f"><label data-ar="رفع مضخة عند صفر تدفق H0 (m)" data-en="Pump shutoff head H0 (m)">رفع مضخة عند صفر تدفق H0 (m)</label><input data-k="pumpH0" type="number" step="any" value="80"></div>
+<div class="f"><label data-ar="معامل منحنى مضخة kp: H=H0−kp·Q²" data-en="Pump curve kp: H=H0−kp·Q²">معامل منحنى مضخة kp: H=H0−kp·Q²</label><input data-k="pumpK" type="number" step="any" value="120"></div>
+<div class="f"><label data-ar="كفاءة مضخة η (0–1)" data-en="Pump efficiency η (0–1)">كفاءة مضخة η (0–1)</label><input data-k="eta" type="number" step="any" value="0.78"></div>
+<div class="f"><label data-ar="ساعات تشغيل/يوم" data-en="Operating hours/day">ساعات تشغيل/يوم</label><input data-k="hours" type="number" step="any" value="20"></div>
+<div class="f"><label data-ar="تعرفة طاقة ($/kWh)" data-en="Energy tariff ($/kWh)">تعرفة طاقة ($/kWh)</label><input data-k="tariff" type="number" step="any" value="0.12"></div>
+</div>
+<div class="res" id="res2"></div><div class="warn" id="warn2" role="status"></div>
+<canvas class="chart" id="chartPump" role="img" aria-label="رسم منحنى المضخة والنظام" data-aria-ar="رسم منحنى المضخة والنظام" data-aria-en="Pump and system curves chart"></canvas>
+<div class="eq"><span class="eq-ar">بالعربي: رينولدز وكولبروك وفقد احتكاك وموضعي ونقطة تشغيل مضخة بالتنصيف.
+</span>Re = ρVD/μ ; 1/√f = −2·log10( ε/(3.7D) + 2.51/(Re√f) ) [Colebrook, iterated]
+hf = f(L/D)V²/(2g) ; hm = K·V²/(2g) ; Hsys(Q) = Hstatic + hf(Q) + hm(Q)
+Pump H = H0 − kpQ² ; operating point solved by bisection ; Pshaft = ρgQH/η</div>
+</section>
+
+<section id="m3">
+<h2><span class="n">3</span><span data-ar="المطرقة المائية والاندفاع" data-en="Water hammer &amp; surge">المطرقة المائية والاندفاع</span></h2>
+<p class="lead"><span data-ar="سرعة موجة مرنة في أنبوب مرن، ارتفاع Joukowsky عند إغلاق فوري، زمن إغلاق حرج 2L/a، وتخفيف إغلاق بطيء" data-en="Elastic wave speed in an elastic pipe, Joukowsky rise for instant closure, critical closure time 2L/a, and slow-closure relief">سرعة موجة مرنة في أنبوب مرن، ارتفاع Joukowsky عند إغلاق فوري، زمن إغلاق حرج 2L/a، وتخفيف إغلاق بطيء</span> <span class="tag" data-ar="مبسّط/تعليمي" data-en="Simplified/educational">مبسّط/تعليمي</span></p>
+<div class="fields">
+<div class="f"><label data-ar="معامل مرونة حجمية سائل K (GPa)" data-en="Fluid bulk modulus K (GPa)">معامل مرونة حجمية سائل K (GPa)</label><input data-k="bulkK" type="number" step="any" value="2.2"></div>
+<div class="f"><label data-ar="معامل يونغ جدار E (GPa)" data-en="Wall Young's modulus E (GPa)">معامل يونغ جدار E (GPa)</label><input data-k="youngE" type="number" step="any" value="200"></div>
+<div class="f"><label data-ar="تغيّر سرعة ΔV (m/s)" data-en="Velocity change ΔV (m/s)">تغيّر سرعة ΔV (m/s)</label><input data-k="dV" type="number" step="any" value="1.24"></div>
+<div class="f"><label data-ar="زمن إغلاق صمام (s)" data-en="Valve closure time (s)">زمن إغلاق صمام (s)</label><input data-k="tClose" type="number" step="any" value="20"></div>
+<div class="f"><label data-ar="ضغط ساكن قبل الاندفاع (MPa)" data-en="Static pressure before surge (MPa)">ضغط ساكن قبل الاندفاع (MPa)</label><input data-k="pStatic" type="number" step="any" value="2.5"></div>
+</div>
+<div class="res" id="res3"></div><div class="warn" id="warn3" role="status"></div>
+<canvas class="chart" id="chartSurge" role="img" aria-label="رسم اضمحلال ضغط الاندفاع المبسّط" data-aria-ar="رسم اضمحلال ضغط الاندفاع المبسّط" data-aria-en="Simplified surge pressure decay chart"></canvas>
+<div class="eq"><span class="eq-ar">بالعربي: سرعة موجة مرنة وJoukowsky وزمن حرج وتخفيف إغلاق بطيء مبسّط؛ منحنى الاضمحلال الأسي في الرسم توضيحي مبسّط موسوم.
+</span>a = √(K/ρ) / √(1 + (K/E)(D/t))  [elastic pipe, thin-wall, unrestrained — simplified]
+ΔP = ρ·a·ΔV (Joukowsky) ; ΔH = a·ΔV/g ; Tcritical = 2L/a
+Slow closure (labelled simplified linear relief): ΔPeff = ΔP·min(1, Tcritical/Tclose)</div>
+</section>
+
+<section id="m4">
+<h2><span class="n">4</span><span data-ar="التمدد الحراري والدعامات" data-en="Thermal expansion &amp; supports">التمدد الحراري والدعامات</span></h2>
+<p class="lead"><span data-ar="تمدد حر، إجهاد تقييد كامل، طول ساق حلقة تمدد بتقريب كابولي موجّه، ومسافة دعامات بانحناء عارضة بسيطة بحد انحراف L/240" data-en="Free expansion, fully restrained stress, expansion-loop leg by a guided-cantilever approximation, and support spacing from simply-supported beam deflection limited to L/240">تمدد حر، إجهاد تقييد كامل، طول ساق حلقة تمدد بتقريب كابولي موجّه، ومسافة دعامات بانحناء عارضة بسيطة بحد انحراف L/240</span> <span class="tag" data-ar="مبسّط/تعليمي" data-en="Simplified/educational">مبسّط/تعليمي</span></p>
+<div class="fields">
+<div class="f"><label data-ar="معامل تمدد α (×10⁻⁶ /K)" data-en="Expansion coefficient α (×10⁻⁶ /K)">معامل تمدد α (×10⁻⁶ /K)</label><input data-k="alpha" type="number" step="any" value="12"></div>
+<div class="f"><label data-ar="تغيّر حرارة ΔT (K)" data-en="Temperature change ΔT (K)">تغيّر حرارة ΔT (K)</label><input data-k="dT" type="number" step="any" value="60"></div>
+<div class="f"><label data-ar="طول مقطع مستقيم (m)" data-en="Straight run length (m)">طول مقطع مستقيم (m)</label><input data-k="runL" type="number" step="any" value="100"></div>
+<div class="f"><label data-ar="إجهاد انحناء مسموح تعليمي (MPa)" data-en="Educational bending allowable (MPa)">إجهاد انحناء مسموح تعليمي (MPa)</label><input data-k="bendAllow" type="number" step="any" value="100"></div>
+<div class="f"><label data-ar="كثافة فولاذ (kg/m³)" data-en="Steel density (kg/m³)">كثافة فولاذ (kg/m³)</label><input data-k="rhoSteel" type="number" step="any" value="7850"></div>
+<div class="f"><label data-ar="وزن عزل إضافي (kg/m)" data-en="Extra insulation mass (kg/m)">وزن عزل إضافي (kg/m)</label><input data-k="insul" type="number" step="any" value="15"></div>
+</div>
+<div class="res" id="res4"></div><div class="warn" id="warn4" role="status"></div>
+<div class="eq"><span class="eq-ar">بالعربي: تمدد حر وإجهاد مقيّد وساق حلقة (كل ساق تمتص نصف التمدد) ومسافة دعامات مبسّطة.
+</span>ΔL = α·L·ΔT ; σrestrained = E·α·ΔT [fully restrained, simplified]
+Loop leg (labelled simplified guided cantilever): Lleg = √(3·E·Do·ΔL/(2σallow))
+Support span (labelled simplified): min(deflection δ=5wL⁴/(384EI)≤L/240 , bending-stress limit) , w=(steel+fluid+insulation)g; E from section 3, Ri/t from section 1, fluid density from section 2, yield limit from section 1</div>
+</section>
+
+<section id="m5">
+<h2><span class="n">5</span><span data-ar="وعاء الضغط — رؤوس وفتحة ودعامات" data-en="Pressure vessel — heads, nozzle &amp; supports">وعاء الضغط — رؤوس وفتحة ودعامات</span></h2>
+<p class="lead"><span data-ar="سماكات قشرة ورؤوس (نصف كروي / إهليجي 2:1 / مسطح)، حجم وكتلة، تقوية فتحة بمساحة استبدال، وحمل أرجل" data-en="Shell and head thickness (hemispherical / 2:1 ellipsoidal / flat), volume and mass, nozzle reinforcement by area replacement, and leg load">سماكات قشرة ورؤوس (نصف كروي / إهليجي 2:1 / مسطح)، حجم وكتلة، تقوية فتحة بمساحة استبدال، وحمل أرجل</span> <span class="tag edu" data-ar="تعليمي — ليس تصميماً" data-en="Educational — not design">تعليمي — ليس تصميماً</span></p>
+<div class="fields">
+<div class="f"><label data-ar="قطر داخلي وعاء Dv (m)" data-en="Vessel inner diameter Dv (m)">قطر داخلي وعاء Dv (m)</label><input data-k="vD" type="number" step="any" value="2"></div>
+<div class="f"><label data-ar="طول قشرة أسطوانية (m)" data-en="Cylindrical shell length (m)">طول قشرة أسطوانية (m)</label><input data-k="vL" type="number" step="any" value="6"></div>
+<div class="f"><label data-ar="ضغط وعاء Pv (MPa)" data-en="Vessel pressure Pv (MPa)">ضغط وعاء Pv (MPa)</label><input data-k="vP" type="number" step="any" value="1.6"></div>
+<div class="f"><label data-ar="نوع رأس" data-en="Head type">نوع رأس</label><select data-k="headType"><option value="ellip" selected>2:1 ellipsoidal / إهليجي</option><option value="hemi">Hemispherical / نصف كروي</option><option value="flat">Flat (simplified) / مسطح مبسّط</option></select></div>
+<div class="f"><label data-ar="قطر فتحة (mm)" data-en="Nozzle diameter (mm)">قطر فتحة (mm)</label><input data-k="nozD" type="number" step="any" value="300"></div>
+<div class="f"><label data-ar="سماكة لوح تقوية pad (mm)" data-en="Reinforcing pad thickness (mm)">سماكة لوح تقوية pad (mm)</label><input data-k="padT" type="number" step="any" value="12"></div>
+<div class="f"><label data-ar="امتداد لوح تقوية من كل جهة (mm)" data-en="Pad extension each side (mm)">امتداد لوح تقوية من كل جهة (mm)</label><input data-k="padW" type="number" step="any" value="250"></div>
+<div class="f"><label data-ar="كثافة محتويات (kg/m³)" data-en="Contents density (kg/m³)">كثافة محتويات (kg/m³)</label><input data-k="contRho" type="number" step="any" value="850"></div>
+<div class="f"><label data-ar="عدد أرجل" data-en="Number of legs">عدد أرجل</label><input data-k="legs" type="number" step="1" value="4"></div>
+<div class="f"><label data-ar="مساحة مقطع رجل (mm²)" data-en="Leg cross-section area (mm²)">مساحة مقطع رجل (mm²)</label><input data-k="legA" type="number" step="any" value="4500"></div>
+</div>
+<div class="res" id="res5"></div><div class="warn" id="warn5" role="status"></div>
+<canvas class="chart" id="chartVessel" role="img" aria-label="مخطط وعاء الضغط" data-aria-ar="مخطط وعاء الضغط" data-aria-en="Pressure vessel schematic"></canvas>
+<div class="eq"><span class="eq-ar">بالعربي: قشرة ورؤوس تعليمية وتقوية فتحة مبسّطة؛ بدل التآكل غير مشمول بسماكة الوعاء.
+</span>Shell (educational): t = P·R/(S·E − 0.6P) ; Hemi head: t = P·R/(2SE − 0.2P)
+2:1 ellipsoidal (educational): t = P·D/(2SE − 0.2P) ; Flat (labelled simplified): t = D√(0.3P/(S·E))
+Nozzle area replacement (labelled simplified educational): Areq = d·tshell , Aavail ≈ 2·padExtension·padT · S, E, steel density from sections 1/4; corrosion allowance NOT included in vessel t (pressure only)</div>
+</section>
+
+<section id="m6">
+<h2><span class="n">6</span><span data-ar="الضغط الخارجي والانبعاج" data-en="External pressure &amp; buckling">الضغط الخارجي والانبعاج</span></h2>
+<p class="lead"><span data-ar="ضغط انهيار مرن لأسطوانة طويلة وتقريب أسطوانة متوسطة الطول بين حلقات تقوية" data-en="Elastic collapse pressure for a long cylinder and a medium-length approximation between stiffening rings">ضغط انهيار مرن لأسطوانة طويلة وتقريب أسطوانة متوسطة الطول بين حلقات تقوية</span> <span class="tag" data-ar="مبسّط/تعليمي — ليس فحص كود" data-en="Simplified/educational — not a code check">مبسّط/تعليمي — ليس فحص كود</span></p>
+<div class="fields">
+<div class="f"><label data-ar="ضغط خارجي / فراغ (MPa)" data-en="External / vacuum pressure (MPa)">ضغط خارجي / فراغ (MPa)</label><input data-k="pExt" type="number" step="any" value="0.1"></div>
+<div class="f"><label data-ar="سماكة قشرة للانبعاج (mm)" data-en="Shell thickness for buckling (mm)">سماكة قشرة للانبعاج (mm)</label><input data-k="buckT" type="number" step="any" value="14"></div>
+<div class="f"><label data-ar="مسافة حلقات تقوية (m)" data-en="Stiffening-ring spacing (m)">مسافة حلقات تقوية (m)</label><input data-k="ringL" type="number" step="any" value="1.5"></div>
+<div class="f"><label data-ar="نسبة بواسون ν" data-en="Poisson ratio ν">نسبة بواسون ν</label><input data-k="nu" type="number" step="any" value="0.3"></div>
+</div>
+<div class="res" id="res6"></div><div class="warn" id="warn6" role="status"></div>
+<div class="eq"><span class="eq-ar">بالعربي: انهيار مرن مبسّط وحلقات تقوية تعليمية حساسة للعيوب.
+</span>Long cylinder (labelled simplified elastic): Pcr = [2E/(1−ν²)]·(t/D)³
+Medium length between rings (labelled simplified von-Mises-type approx.):
+Pcr,ring ≈ 2.6E(t/D)^2.5 / (Lring/D − 0.45√(t/D))  — educational only, imperfection-sensitive; D = vessel inner diameter (section 5), E from section 3</div>
+</section>
+
+<section id="m7">
+<h2><span class="n">7</span><span data-ar="صمام أمان PSV وفلنجة/براغي" data-en="Relief valve (PSV) &amp; flange bolts">صمام أمان PSV وفلنجة/براغي</span></h2>
+<p class="lead"><span data-ar="مساحة فوهة غاز بجريان مخنوق مثالي وحمل هيدروستاتيكي على براغي فلنجة" data-en="Gas orifice area from ideal choked flow and hydrostatic end load on flange bolts">مساحة فوهة غاز بجريان مخنوق مثالي وحمل هيدروستاتيكي على براغي فلنجة</span> <span class="tag" data-ar="مبسّط جداً/تعليمي — ليس تحجيماً معتمداً" data-en="Very simplified/educational — NOT certified sizing">مبسّط جداً/تعليمي — ليس تحجيماً معتمداً</span></p>
+<div class="fields">
+<div class="f"><label data-ar="معدل تنفيس غاز W (kg/h)" data-en="Gas relief rate W (kg/h)">معدل تنفيس غاز W (kg/h)</label><input data-k="psvW" type="number" step="any" value="10000"></div>
+<div class="f"><label data-ar="ضغط ضبط PSV (MPa g)" data-en="PSV set pressure (MPa g)">ضغط ضبط PSV (MPa g)</label><input data-k="psvSet" type="number" step="any" value="1.8"></div>
+<div class="f"><label data-ar="حرارة غاز T (K)" data-en="Gas temperature T (K)">حرارة غاز T (K)</label><input data-k="psvT" type="number" step="any" value="350"></div>
+<div class="f"><label data-ar="كتلة مولية M (kg/kmol)" data-en="Molar mass M (kg/kmol)">كتلة مولية M (kg/kmol)</label><input data-k="psvM" type="number" step="any" value="29"></div>
+<div class="f"><label data-ar="نسبة حرارة نوعية k" data-en="Heat-capacity ratio k">نسبة حرارة نوعية k</label><input data-k="psvK" type="number" step="any" value="1.4"></div>
+<div class="f"><label data-ar="عامل انضغاط Z" data-en="Compressibility Z">عامل انضغاط Z</label><input data-k="psvZ" type="number" step="any" value="0.95"></div>
+<div class="f"><label data-ar="معامل تصريف Kd تعليمي" data-en="Educational discharge coeff. Kd">معامل تصريف Kd تعليمي</label><input data-k="psvKd" type="number" step="any" value="0.975"></div>
+<div class="f"><label data-ar="قطر إحكام فلنجة (mm)" data-en="Flange seal diameter (mm)">قطر إحكام فلنجة (mm)</label><input data-k="flD" type="number" step="any" value="650"></div>
+<div class="f"><label data-ar="عدد براغي" data-en="Number of bolts">عدد براغي</label><input data-k="bolts" type="number" step="1" value="20"></div>
+<div class="f"><label data-ar="مساحة إجهاد برغي واحد (mm²)" data-en="Single bolt stress area (mm²)">مساحة إجهاد برغي واحد (mm²)</label><input data-k="boltA" type="number" step="any" value="353"></div>
+<div class="f"><label data-ar="عامل شد مسبق تعليمي" data-en="Educational preload factor">عامل شد مسبق تعليمي</label><input data-k="preloadF" type="number" step="any" value="1.5"></div>
+</div>
+<div class="res" id="res7"></div><div class="warn" id="warn7" role="status"></div>
+<div class="eq"><span class="eq-ar">بالعربي: فوهة غاز مخنوق مثالي مبسّطة جداً — ليست تحجيماً معتمداً؛ وبراغي فلنجة مبسّطة.
+</span>Ideal choked gas flux (labelled very simplified educational):
+G = P1·√[ kM/(ZRT) · (2/(k+1))^((k+1)/(k−1)) ] , P1 = 1.10·Pset + Patm , A = W/(Kd·G)
+Flange (labelled simplified, uses pipe pressure P from section 1): Fhydro = P·πDseal²/4 ; per bolt = preloadFactor·Fhydro/n
+PSV assumption: 10% accumulation, P1=1.10·Pset+Patm; no back-pressure, subcritical, two-phase or fire-case modelling</div>
+</section>
+
+<section id="m8">
+<h2><span class="n">8</span><span data-ar="الكلال والعمر ونمو الشق" data-en="Fatigue, life &amp; crack growth">الكلال والعمر ونمو الشق</span></h2>
+<p class="lead"><span data-ar="ثلاث كتل دورات ضغط بمنحنى S–N وقاعدة Miner، نمو شق Paris بتكامل عددي، وفحص هيدروستاتيكي تعليمي" data-en="Three pressure-cycle blocks with an S–N curve and Miner summation, Paris crack growth by numerical integration, and an educational hydrostatic test check">ثلاث كتل دورات ضغط بمنحنى S–N وقاعدة Miner، نمو شق Paris بتكامل عددي، وفحص هيدروستاتيكي تعليمي</span> <span class="tag" data-ar="مبسّط/تعليمي" data-en="Simplified/educational">مبسّط/تعليمي</span></p>
+<div class="fields">
+<div class="f"><label data-ar="كتلة 1: مدى إجهاد Δσ (MPa)" data-en="Block 1: stress range Δσ (MPa)">كتلة 1: مدى إجهاد Δσ (MPa)</label><input data-k="ds1" type="number" step="any" value="80"></div>
+<div class="f"><label data-ar="كتلة 1: دورات" data-en="Block 1: cycles">كتلة 1: دورات</label><input data-k="n1" type="number" step="any" value="10000"></div>
+<div class="f"><label data-ar="كتلة 2: مدى إجهاد Δσ (MPa)" data-en="Block 2: stress range Δσ (MPa)">كتلة 2: مدى إجهاد Δσ (MPa)</label><input data-k="ds2" type="number" step="any" value="120"></div>
+<div class="f"><label data-ar="كتلة 2: دورات" data-en="Block 2: cycles">كتلة 2: دورات</label><input data-k="n2" type="number" step="any" value="2000"></div>
+<div class="f"><label data-ar="كتلة 3: مدى إجهاد Δσ (MPa)" data-en="Block 3: stress range Δσ (MPa)">كتلة 3: مدى إجهاد Δσ (MPa)</label><input data-k="ds3" type="number" step="any" value="160"></div>
+<div class="f"><label data-ar="كتلة 3: دورات" data-en="Block 3: cycles">كتلة 3: دورات</label><input data-k="n3" type="number" step="any" value="200"></div>
+<div class="f"><label data-ar="ثابت S–N: C (N=C/Δσ^m)" data-en="S–N constant C (N=C/Δσ^m)">ثابت S–N: C (N=C/Δσ^m)</label><input data-k="snC" type="number" step="any" value="2000000000000"></div>
+<div class="f"><label data-ar="أس S–N: m" data-en="S–N exponent m">أس S–N: m</label><input data-k="snM" type="number" step="any" value="3"></div>
+<div class="f"><label data-ar="شق ابتدائي a0 (mm)" data-en="Initial crack a0 (mm)">شق ابتدائي a0 (mm)</label><input data-k="a0" type="number" step="any" value="1"></div>
+<div class="f"><label data-ar="شق حرج ac (mm)" data-en="Critical crack ac (mm)">شق حرج ac (mm)</label><input data-k="ac" type="number" step="any" value="8"></div>
+<div class="f"><label data-ar="ثابت Paris: C (m/cycle, ΔK بـMPa√m)" data-en="Paris C (m/cycle, ΔK in MPa√m)">ثابت Paris: C (m/cycle, ΔK بـMPa√m)</label><input data-k="parisC" type="number" step="any" value="0.00000000003"></div>
+<div class="f"><label data-ar="أس Paris: m" data-en="Paris exponent m">أس Paris: m</label><input data-k="parisM" type="number" step="any" value="3"></div>
+<div class="f"><label data-ar="عامل هندسة شق Y" data-en="Crack geometry factor Y">عامل هندسة شق Y</label><input data-k="parisY" type="number" step="any" value="1.12"></div>
+<div class="f"><label data-ar="دورات ضغط/سنة" data-en="Pressure cycles/year">دورات ضغط/سنة</label><input data-k="cycYear" type="number" step="any" value="365"></div>
+<div class="f"><label data-ar="عامل فحص هيدروستاتيكي تعليمي" data-en="Educational hydrotest factor">عامل فحص هيدروستاتيكي تعليمي</label><input data-k="hydroF" type="number" step="any" value="1.3"></div>
+</div>
+<div class="res" id="res8"></div><div class="warn" id="warn8" role="status"></div>
+<canvas class="chart" id="chartFatigue" role="img" aria-label="رسم منحنى S–N" data-aria-ar="رسم منحنى S–N" data-aria-en="S-N curve chart"></canvas>
+<div class="eq"><span class="eq-ar">بالعربي: كلال S–N وMiner وParis عند مدى إجهاد الكتلة 1 فقط، وفحص هيدروستاتيكي تعليمي على أنبوب القسم 1.
+</span>S–N (labelled simplified educational): N = C/Δσ^m ; Miner damage D = Σ ni/Ni
+Paris (labelled educational): da/dN = C·ΔK^m , ΔK = Y·Δσ1·√(πa) , integrated numerically a0→ac
+Hydrotest (labelled educational only): Ptest = factor·P , hoop checked vs yield</div>
+</section>
+
+<section id="m9">
+<h2><span class="n">9</span><span data-ar="CSV صارم — سلسلة ضغط وتدفق" data-en="Strict CSV — pressure &amp; flow series">CSV صارم — سلسلة ضغط وتدفق</span></h2>
+<p class="lead"><span data-ar="الصق CSV بترويسة دقيقة" data-en="Paste CSV with the exact header">الصق CSV بترويسة دقيقة</span> <code dir="ltr">timestamp,pressure_kpa,flow_m3h</code> <span data-ar="— تحقق صارم: أعمدة وأعداد وترتيب زمني متزايد بلا تطبيع صامت، ثم إحصائيات وتجاوزات عتبة وحجم متكامل شبه منحرف." data-en="— strict validation: columns, numbers and strictly increasing time with no silent normalisation, then statistics, threshold exceedances and trapezoidal volume.">— تحقق صارم: أعمدة وأعداد وترتيب زمني متزايد بلا تطبيع صامت، ثم إحصائيات وتجاوزات عتبة وحجم متكامل شبه منحرف.</span></p>
+<div class="fields">
+<div class="f" style="grid-column:1/-1"><label data-ar="بيانات CSV" data-en="CSV data">بيانات CSV</label><textarea id="csvText" rows="7" dir="ltr" placeholder="timestamp,pressure_kpa,flow_m3h&#10;2026-12-30T00:00:00,2450,1180"></textarea></div>
+<div class="f"><label data-ar="عتبة تجاوز ضغط (kPa)" data-en="Pressure exceedance threshold (kPa)">عتبة تجاوز ضغط (kPa)</label><input data-k="csvThresh" type="number" step="any" value="2600"></div>
+</div>
+<button class="btn" id="csvAnalyze" type="button" data-ar="حلّل CSV" data-en="Analyse CSV">حلّل CSV</button>
+<button class="btn ghost" id="csvSample" type="button" data-ar="حمّل عيّنة اصطناعية موسومة" data-en="Load labelled synthetic sample">حمّل عيّنة اصطناعية موسومة</button>
+<span id="csvBadge" class="tag" style="display:none" data-ar="عيّنة اصطناعية — ليست قياسات حقيقية" data-en="Synthetic sample — not real measurements">عيّنة اصطناعية — ليست قياسات حقيقية</span>
+<div class="err" id="csvErr" role="alert"></div>
+<div class="res" id="res9"></div>
+<canvas class="chart" id="chartCsv" role="img" aria-label="رسم ضغط وتدفق CSV" data-aria-ar="رسم ضغط وتدفق CSV" data-aria-en="CSV pressure and flow chart"></canvas>
+<div class="eq"><span class="eq-ar">بالعربي: قواعد صارمة — ترويسة دقيقة، 3 أعمدة، أعداد منتهية غير سالبة، زمن متزايد صارماً، بلا فراغات/اقتباس، حتى 5000 صف.
+</span>Strict rules: exact header, 3 columns/row, finite non-negative numbers,
+strictly increasing parseable timestamps, no blank/quoted/extra fields, ≤5000 rows.
+Volume = ∫flow dt (trapezoidal, flow m³/h × hours).</div>
+</section>
+
+<section id="refs">
+<h2><span class="n">§</span><span data-ar="المعادلات والمراجع وحدود النموذج" data-en="Equations, references &amp; model limits">المعادلات والمراجع وحدود النموذج</span></h2>
+<ul class="refs">
+<li data-ar="ميكانيكا مواد قياسية: جدار رقيق وLamé للأسطوانات السميكة، فون ميزس، انحناء عارضة بسيطة — كتب ميكانيكا المواد الجامعية." data-en="Standard mechanics of materials: thin-wall and Lamé thick-cylinder stress, von Mises, simple beam bending — university mechanics-of-materials texts.">ميكانيكا مواد قياسية: جدار رقيق وLamé للأسطوانات السميكة، فون ميزس، انحناء عارضة بسيطة — كتب ميكانيكا المواد الجامعية.</li>
+<li data-ar="هيدروليكا: دارسي–فايسباخ، كولبروك–وايت (1939)، مخطط مودي، خسائر موضعية — Crane TP-410 كمرجع تعليمي." data-en="Hydraulics: Darcy–Weisbach, Colebrook–White (1939), Moody chart, minor losses — Crane TP-410 as an educational reference.">هيدروليكا: دارسي–فايسباخ، كولبروك–وايت (1939)، مخطط مودي، خسائر موضعية — Crane TP-410 كمرجع تعليمي.</li>
+<li data-ar="مطرقة مائية: Joukowsky (1898) وسرعة موجة مرنة — مبسّطة هنا بلا محاكاة خصائص (MOC) وبلا تجويف." data-en="Water hammer: Joukowsky (1898) and elastic wave speed — simplified here with no method-of-characteristics simulation and no cavitation.">مطرقة مائية: Joukowsky (1898) وسرعة موجة مرنة — مبسّطة هنا بلا محاكاة خصائص (MOC) وبلا تجويف.</li>
+<li data-ar="أوعية وضغط خارجي وصمامات: ASME BPVC VIII وASME B31.3 وAPI 520/521 مذكورة كمراجع تعليمية فقط — لا مطابقة ولا تحجيم معتمد هنا." data-en="Vessels, external pressure and relief: ASME BPVC VIII, ASME B31.3 and API 520/521 cited as educational references only — no compliance or certified sizing here.">أوعية وضغط خارجي وصمامات: ASME BPVC VIII وASME B31.3 وAPI 520/521 مذكورة كمراجع تعليمية فقط — لا مطابقة ولا تحجيم معتمد هنا.</li>
+<li data-ar="كلال: قاعدة Miner (1945) وقانون Paris–Erdogan (1963) بثوابت يدخلها المستخدم — تعليمية، بلا عتبة ΔKth ولا إغلاق شق." data-en="Fatigue: Miner rule (1945) and Paris–Erdogan law (1963) with user-entered constants — educational, no ΔK threshold or crack closure.">كلال: قاعدة Miner (1945) وقانون Paris–Erdogan (1963) بثوابت يدخلها المستخدم — تعليمية، بلا عتبة ΔKth ولا إغلاق شق.</li>
+<li data-ar="حدود: لا CFD، لا قياسات حقيقية، لا مواد/حرارة/لحام/عيوب حقيقية، لا تفاعل تربة أو أحمال رياح/زلزال، والانبعاج حساس للعيوب — كل نتيجة تعليمية تقريبية." data-en="Limits: no CFD, no real measurements, no real material/temperature/weld/flaw data, no soil interaction or wind/seismic loads, and buckling is imperfection-sensitive — every result is an educational approximation.">حدود: لا CFD، لا قياسات حقيقية، لا مواد/حرارة/لحام/عيوب حقيقية، لا تفاعل تربة أو أحمال رياح/زلزال، والانبعاج حساس للعيوب — كل نتيجة تعليمية تقريبية.</li>
+</ul>
+</section>
+
+<footer>
+<p><strong data-ar="المطور مرتضى / Developer Mortada" data-en="Developer Mortada">المطور مرتضى / Developer Mortada</strong> · Developer: MURTAZA · MURTAZA ENGINEERING &amp; TECHNOLOGY LABS · LAB 68</p>
+<p><span data-ar="تواصل:" data-en="Contact:">تواصل:</span>
+<a href="https://instagram.com/hd34" target="_blank" rel="noopener">Instagram @hd34</a> ·
+<a href="tel:+17633422732" dir="ltr">+17633422732</a> ·
+<a href="tel:+447576061496" dir="ltr">+447576061496</a></p>
+<p class="refs"><span data-ar="منصة المختبرات الموحدة:" data-en="Unified labs platform:">منصة المختبرات الموحدة:</span> <a href="https://murtaza-omr.github.io/murtaza-engineering-labs/" target="_blank" rel="noopener">murtaza-engineering-labs</a> ·
+<span data-ar="منصة المطور مرتضى:" data-en="Mortada Platform:">منصة المطور مرتضى:</span> <a href="https://murtaza-omr.github.io/" target="_blank" rel="noopener">murtaza-omr.github.io</a></p>
+<p class="refs" data-ar="تعليمي فقط — ليس تصميماً ولا مطابقة كود. النماذج المبسّطة موسومة." data-en="Educational only — not design or code compliance. Simplified models are labelled.">تعليمي فقط — ليس تصميماً ولا مطابقة كود. النماذج المبسّطة موسومة.</p>
+</footer>
+</div>
+
+<button id="sabBtn" type="button" aria-expanded="false" aria-controls="sabPanel" aria-label="مساعد صابونة AI" data-aria-ar="مساعد صابونة AI" data-aria-en="Sabouna AI assistant"><span class="eye l"><span class="pupil"></span></span><span class="eye r"><span class="pupil"></span></span></button>
+<div id="sabPanel" role="dialog" aria-label="صابونة AI" data-aria-ar="صابونة AI" data-aria-en="Sabouna AI">
+<div class="sab-head"><span data-ar="صابونة AI" data-en="Sabouna AI">صابونة AI</span><button id="sabClose" type="button" aria-label="إغلاق" data-aria-ar="إغلاق" data-aria-en="Close">✕</button></div>
+<div id="sabMsgs" role="log" aria-live="polite"></div>
+<div class="quick" id="sabQuick"></div>
+<div class="sab-in"><input id="sabInput" type="text" autocomplete="off" aria-label="اسأل صابونة" data-aria-ar="اسأل صابونة" data-aria-en="Ask Sabouna"><button class="btn" id="sabSend" type="button" data-ar="إرسال" data-en="Send">إرسال</button></div>
+</div>
+
+<script>
+"use strict";
+/* LAB 68 — Pipeline & Pressure Vessel Engineering Lab
+   Developer: المطور مرتضى / Developer Mortada (MURTAZA)
+   Educational only: simplified models are labelled; not design or code compliance. */
+var G = 9.81;
+var DEFAULTS = {P:2.5,Ri:300,t:12,S:138,Ej:0.85,corr:3,corrRate:0.1,yieldS:355,uts:490,
+Q:0.35,D:600,L:5000,eps:0.045,rho:1000,mu:0.001,Kminor:8,staticH:25,pumpH0:80,pumpK:120,eta:0.78,hours:20,tariff:0.12,
+bulkK:2.2,youngE:200,dV:1.24,tClose:20,pStatic:2.5,
+alpha:12,dT:60,runL:100,bendAllow:100,rhoSteel:7850,insul:15,
+vD:2,vL:6,vP:1.6,headType:"ellip",nozD:300,padT:12,padW:250,contRho:850,legs:4,legA:4500,
+pExt:0.1,buckT:14,ringL:1.5,nu:0.3,
+psvW:10000,psvSet:1.8,psvT:350,psvM:29,psvK:1.4,psvZ:0.95,psvKd:0.975,flD:650,bolts:20,boltA:353,preloadF:1.5,
+ds1:80,n1:10000,ds2:120,n2:2000,ds3:160,n3:200,snC:2e12,snM:3,a0:1,ac:8,parisC:3e-11,parisM:3,parisY:1.12,cycYear:365,hydroF:1.3,
+csvThresh:2600};
+
+function frictionFactor(Re, relRough){
+  if(!(Re>0)) return 0;
+  if(Re<2300) return 64/Re;
+  if(Re<4000){ /* labelled transitional blend to avoid a jump */
+    var lam=64/Re, turb=colebrook(4000,relRough), w=(Re-2300)/1700;
+    return lam*(1-w)+turb*w;
+  }
+  return colebrook(Re,relRough);
+}
+function colebrook(Re, relRough){
+  var f=0.02, i, nf;
+  for(i=0;i<60;i++){
+    nf=1/Math.pow(-2*Math.log10(relRough/3.7 + 2.51/(Re*Math.sqrt(f))),2);
+    if(Math.abs(nf-f)<1e-12){f=nf;break;}
+    f=nf;
+  }
+  return f;
+}
+function systemHead(s,Q){
+  if(Q<=0) return s.staticH;
+  var Dm=s.D/1000, A=Math.PI*Dm*Dm/4, V=Q/A, Re=s.rho*V*Dm/s.mu;
+  var f=frictionFactor(Re,(s.eps/1000)/Dm), vh=V*V/(2*G);
+  return s.staticH + f*(s.L/Dm)*vh + s.Kminor*vh;
+}
+function validate(s){
+  var bad=[], pos=["P","Ri","t","S","yieldS","uts","Q","D","L","rho","mu","pumpH0","bulkK","youngE","dV","tClose","pStatic","alpha","runL","bendAllow","rhoSteel","vD","vL","vP","nozD","padT","padW","legA","pExt","buckT","ringL","psvW","psvSet","psvT","psvM","flD","boltA","snC","snM","a0","ac","parisC","parisM","parisY","cycYear","hydroF"],
+  nonneg=["corr","corrRate","Kminor","staticH","pumpK","insul","tariff","ds1","n1","ds2","n2","ds3","n3","csvThresh","eps","contRho"], i,k;
+  for(i=0;i<pos.length;i++){k=pos[i]; if(!(isFinite(s[k])&&s[k]>0)) bad.push(k);}
+  for(i=0;i<nonneg.length;i++){k=nonneg[i]; if(!(isFinite(s[k])&&s[k]>=0)) bad.push(k);}
+  if(!(s.Ej>0&&s.Ej<=1)) bad.push("Ej");
+  if(!(s.eta>0&&s.eta<=1)) bad.push("eta");
+  if(!(s.nu>=0&&s.nu<0.5)) bad.push("nu");
+  if(!(isFinite(s.psvK)&&s.psvK>1&&s.psvK<=2)) bad.push("psvK");
+  if(!(isFinite(s.psvKd)&&s.psvKd>0&&s.psvKd<=1)) bad.push("psvKd");
+  if(!(isFinite(s.psvZ)&&s.psvZ>0&&s.psvZ<=2)) bad.push("psvZ");
+  if(!(isFinite(s.preloadF)&&s.preloadF>0&&s.preloadF<=10)) bad.push("preloadF");
+  if(!(isFinite(s.dT)&&s.dT!==0&&Math.abs(s.dT)<=2000)) bad.push("dT");
+  if(isFinite(s.eps)&&isFinite(s.D)&&s.eps>=s.D) bad.push("eps<D");
+  if(isFinite(s.nozD)&&isFinite(s.vD)&&s.nozD>=s.vD*1000) bad.push("nozD<Dv");
+  if(isFinite(s.ringL)&&isFinite(s.vD)&&isFinite(s.buckT)&&
+     s.ringL/s.vD-0.45*Math.sqrt((s.buckT/1000)/s.vD)<=0.02) bad.push("ringL(too small for model)");
+  var capKeys=Object.keys(s);
+  for(i=0;i<capKeys.length;i++){var cv=s[capKeys[i]];
+    if(typeof cv==="number"&&isFinite(cv)&&Math.abs(cv)>1e15&&capKeys[i]!=="snC")bad.push(capKeys[i]+"(magnitude)");}
+  if(!(s.hours>0&&s.hours<=24)) bad.push("hours");
+  if(!(Number.isInteger(s.legs)&&s.legs>=1)) bad.push("legs");
+  if(!(Number.isInteger(s.bolts)&&s.bolts>=1)) bad.push("bolts");
+  if(!(s.ac>s.a0)) bad.push("ac>a0");
+  if(["ellip","hemi","flat"].indexOf(s.headType)<0) bad.push("headType");
+  if(isFinite(s.S)&&isFinite(s.Ej)&&isFinite(s.P)&&!(s.S*s.Ej-0.6*s.P>0)) bad.push("S·E−0.6P>0");
+  if(isFinite(s.S)&&isFinite(s.Ej)&&isFinite(s.vP)&&!(s.S*s.Ej-0.6*s.vP>0)) bad.push("vessel S·E−0.6Pv>0");
+  return bad;
+}
+function compute(s){
+  var R={};
+  /* 1 wall */
+  var a=s.Ri, b=s.Ri+s.t;
+  var hoop=s.P*a/s.t, long=s.P*a/(2*s.t);
+  var vmThin=Math.sqrt(hoop*hoop-hoop*long+long*long);
+  var lameHoop=s.P*(b*b+a*a)/(b*b-a*a), lameRad=-s.P, lameLong=s.P*a*a/(b*b-a*a);
+  var vmLame=Math.sqrt(0.5*(Math.pow(lameHoop-lameLong,2)+Math.pow(lameLong-lameRad,2)+Math.pow(lameRad-lameHoop,2)));
+  var tReqP=s.P*a/(s.S*s.Ej-0.6*s.P), tReq=tReqP+s.corr;
+  var burst=2*s.t*s.uts/(2*a+s.t);
+  R.wall={hoop:hoop,long:long,vmThin:vmThin,lameHoop:lameHoop,lameRad:lameRad,lameLong:lameLong,vmLame:vmLame,
+    tReqP:tReqP,tReq:tReq,burst:burst,burstRatio:burst/s.P,sfYield:s.yieldS/vmLame,
+    remainLife:s.t<=tReqP?(s.corrRate>0?(s.t-tReqP)/s.corrRate:0):(s.corrRate>0?(s.t-tReqP)/s.corrRate:Infinity), ratioDt:(2*a)/s.t};
+  /* 2 hydraulics */
+  var Dm=s.D/1000, A=Math.PI*Dm*Dm/4, V=s.Q/A, Re=s.rho*V*Dm/s.mu;
+  var f=frictionFactor(Re,(s.eps/1000)/Dm), vh=V*V/(2*G);
+  var hf=f*(s.L/Dm)*vh, hm=s.Kminor*vh, hSys=s.staticH+hf+hm;
+  var pumpAtQ=s.pumpH0-s.pumpK*s.Q*s.Q;
+  var Qop=0,Hop=s.staticH;
+  if(s.pumpH0>s.staticH){
+    var lo=0,hi=Math.max(s.Q,0.01),guard=0;
+    function gap(q){return (s.pumpH0-s.pumpK*q*q)-systemHead(s,q);}
+    while(gap(hi)>0&&hi<1e4&&guard++<80) hi*=2;
+    if(gap(hi)>0){ Qop=0; Hop=s.staticH; R.noIntersect=true; }
+    else{
+      for(var i=0;i<90;i++){var mid=(lo+hi)/2; if(gap(mid)>0)lo=mid;else hi=mid;}
+      Qop=(lo+hi)/2; Hop=systemHead(s,Qop);
+    }
+  }
+  var power=s.rho*G*Qop*Hop/s.eta/1000; /* kW at operating point */
+  var energyDay=power*s.hours, costDay=energyDay*s.tariff;
+  R.hyd={A:A,V:V,Re:Re,f:f,vh:vh,hf:hf,hm:hm,hSys:hSys,pumpAtQ:pumpAtQ,Qop:Qop,Hop:Hop,
+    Vop:Qop>0?Qop/A:0,power:power,energyDay:energyDay,costDay:costDay,costYear:costDay*365,
+    dpFric:s.rho*G*(hf+hm)/1e6};
+  /* 3 surge */
+  var aWave=Math.sqrt(s.bulkK*1e9/s.rho)/Math.sqrt(1+(s.bulkK/s.youngE)*(s.D/s.t));
+  var dP=s.rho*aWave*s.dV/1e6, dH=aWave*s.dV/G, tCrit=2*s.L/aWave;
+  var relief=Math.min(1,tCrit/s.tClose), dPeff=dP*relief, pMax=s.pStatic+dPeff;
+  R.surge={a:aWave,dP:dP,dH:dH,tCrit:tCrit,relief:relief,dPeff:dPeff,pMax:pMax,hoopMax:pMax*a/s.t};
+  /* 4 thermal + supports */
+  var dLmm=s.alpha*1e-6*s.runL*s.dT*1000;
+  var sigRest=s.youngE*1000*s.alpha*1e-6*s.dT; /* MPa: E(GPa)*1000 */
+  var Do=(2*a+2*s.t)/1000, Di=(2*a)/1000;
+  var loopLeg=Math.sqrt(3*s.youngE*1e9*Do*(Math.abs(dLmm)/1000)/(2*s.bendAllow*1e6));
+  var steelA=Math.PI/4*(Do*Do-Di*Di), fluidA=Math.PI/4*Di*Di;
+  var massPerM=steelA*s.rhoSteel+fluidA*s.rho+s.insul, w=massPerM*G;
+  var I=Math.PI/64*(Math.pow(Do,4)-Math.pow(Di,4));
+  var spanDefl=Math.pow(384*s.youngE*1e9*I/(1200*w),1/3);
+  var spanStress=Math.sqrt(8*s.bendAllow*1e6*I/(w*(Do/2)));
+  var span=Math.min(spanDefl,spanStress);
+  var bendStress=(w*span*span/8)*(Do/2)/I/1e6;
+  R.therm={dLmm:dLmm,sigRest:sigRest,loopLeg:loopLeg,massPerM:massPerM,w:w,I:I,span:span,bendStress:bendStress,Do:Do};
+  /* 5 vessel */
+  var Rv=s.vD/2;
+  var tShell=s.vP*Rv*1000/(s.S*s.Ej-0.6*s.vP); /* mm */
+  var tHemi=s.vP*Rv*1000/(2*s.S*s.Ej-0.2*s.vP);
+  var tEllip=s.vP*s.vD*1000/(2*s.S*s.Ej-0.2*s.vP);
+  var tFlat=s.vD*1000*Math.sqrt(0.3*s.vP/(s.S*s.Ej));
+  var tHead=s.headType==="hemi"?tHemi:(s.headType==="flat"?tFlat:tEllip);
+  var volCyl=Math.PI*Rv*Rv*s.vL;
+  var volHead=s.headType==="hemi"?(2/3)*Math.PI*Math.pow(Rv,3):(s.headType==="flat"?0:Math.PI*Math.pow(s.vD,3)/24);
+  var volume=volCyl+2*volHead;
+  var shellMass=Math.PI*(s.vD+tShell/1000)*s.vL*(tShell/1000)*s.rhoSteel;
+  var headArea=s.headType==="hemi"?2*Math.PI*Rv*Rv:(s.headType==="flat"?Math.PI*Rv*Rv:1.084*s.vD*s.vD);
+  var headsMass=2*headArea*(tHead/1000)*s.rhoSteel;
+  var steelMass=shellMass+headsMass, contMass=volume*s.contRho, totalMass=steelMass+contMass;
+  var legLoad=totalMass*G/s.legs, legStress=legLoad/s.legA; /* N/mm² = MPa */
+  var aReq=s.nozD*tShell, aAvail=2*s.padW*s.padT;
+  R.vessel={tShell:tShell,tHemi:tHemi,tEllip:tEllip,tFlat:tFlat,tHead:tHead,volCyl:volCyl,volHead:volHead,
+    volume:volume,shellMass:shellMass,headsMass:headsMass,steelMass:steelMass,contMass:contMass,
+    totalMass:totalMass,legLoad:legLoad,legStress:legStress,aReq:aReq,aAvail:aAvail,padRatio:aAvail/aReq};
+  /* 6 external pressure */
+  var tD=(s.buckT/1000)/s.vD, EPa=s.youngE*1e9;
+  var pcrLong=(2*EPa/(1-s.nu*s.nu))*Math.pow(tD,3)/1e6;
+  var denom=s.ringL/s.vD-0.45*Math.sqrt(tD);
+  var pcrRing=denom>0?(2.6*EPa*Math.pow(tD,2.5)/denom)/1e6:Infinity;
+  R.buck={tD:tD,pcrLong:pcrLong,pcrRing:pcrRing,sfLong:pcrLong/s.pExt,sfRing:pcrRing/s.pExt};
+  /* 7 PSV + flange */
+  var P1=(1.10*s.psvSet+0.101325)*1e6, Rgas=8314;
+  var flux=P1*Math.sqrt(s.psvK*s.psvM/(s.psvZ*Rgas*s.psvT)*Math.pow(2/(s.psvK+1),(s.psvK+1)/(s.psvK-1)));
+  var psvArea=(s.psvW/3600)/(s.psvKd*flux); /* m² */
+  var psvAreaMm2=psvArea*1e6, psvDeq=Math.sqrt(4*psvAreaMm2/Math.PI);
+  var fHydro=s.P*1e6*Math.PI*Math.pow(s.flD/1000,2)/4; /* N, uses pipe P */
+  var boltLoad=s.preloadF*fHydro/s.bolts, boltStress=boltLoad/s.boltA;
+  R.psv={P1:P1/1e6,flux:flux,areaMm2:psvAreaMm2,deq:psvDeq,fHydro:fHydro,boltLoad:boltLoad,boltStress:boltStress};
+  /* 8 fatigue */
+  function snN(ds){return ds>0?s.snC/Math.pow(ds,s.snM):Infinity;}
+  var blocks=[[s.ds1,s.n1],[s.ds2,s.n2],[s.ds3,s.n3]], miner=0, Ns=[];
+  for(var j=0;j<3;j++){var N=snN(blocks[j][0]);Ns.push(N); if(isFinite(N))miner+=blocks[j][1]/N;}
+  var parisCycles=Infinity;
+  if(s.ds1>0){
+    var a0m=s.a0/1000, acm=s.ac/1000, steps=4000, sum=0;
+    function integrand(am){var dK=s.parisY*s.ds1*Math.sqrt(Math.PI*am);return 1/(s.parisC*Math.pow(dK,s.parisM));}
+    for(var q=0;q<=steps;q++){
+      var am=a0m+(acm-a0m)*q/steps, coef=(q===0||q===steps)?1:(q%2?4:2);
+      sum+=coef*integrand(am);
+    }
+    parisCycles=sum*(acm-a0m)/steps/3;
+  }
+  var pTest=s.hydroF*s.P, hoopTest=pTest*a/s.t;
+  R.fat={Ns:Ns,miner:miner,parisCycles:parisCycles,parisYears:parisCycles/s.cycYear,
+    pTest:pTest,hoopTest:hoopTest,testYieldRatio:hoopTest/s.yieldS};
+  return R;
+}
+/* Strict CSV */
+function parseCSV(text){
+  var errors=[];
+  if(typeof text!=="string"||text.trim()==="") return {rows:[],errors:["empty"]};
+  var body=text.replace(/^\uFEFF/,"");
+  var lines=body.split("\n").map(function(x){return x.endsWith("\r")?x.slice(0,-1):x;});
+  if(lines.length&&lines[lines.length-1]==="") lines.pop();
+  if(!lines.length) return {rows:[],errors:["empty"]};
+  if(lines[0]!=="timestamp,pressure_kpa,flow_m3h") errors.push("header must be exactly timestamp,pressure_kpa,flow_m3h");
+  var rows=[], prevT=null, numRe=/^-?\d+(\.\d+)?([eE][+-]?\d+)?$/,
+      tsRe=/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?(Z|[+-]\d{2}:?\d{2})?$/;
+  if(lines.length-1>5000) errors.push("more than 5000 data rows");
+  for(var i=1;i<lines.length;i++){
+    var ln=lines[i], rowNo=i+1;
+    if(ln===""){errors.push("row "+rowNo+": blank line");continue;}
+    if(ln.indexOf('"')>=0){errors.push("row "+rowNo+": quoted fields not allowed");continue;}
+    var parts=ln.split(",");
+    if(parts.length!==3){errors.push("row "+rowNo+": expected 3 columns, got "+parts.length);continue;}
+    var badField=false;
+    for(var c=0;c<3;c++){ if(parts[c]!==parts[c].trim()||parts[c]===""){errors.push("row "+rowNo+": empty or space-padded field");badField=true;} }
+    if(badField) continue;
+    if(!tsRe.test(parts[0])){errors.push("row "+rowNo+": timestamp must be ISO-like YYYY-MM-DDTHH:MM[:SS]");continue;}
+    var tms=Date.parse(parts[0]);
+    var cm=parts[0].match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?/);
+    var calBad=false;
+    if(cm){
+      var yy=+cm[1],mo=+cm[2],dd=+cm[3],hh=+cm[4],mi=+cm[5],ss=cm[6]?+cm[6]:0;
+      var dim=[31,(yy%4===0&&(yy%100!==0||yy%400===0))?29:28,31,30,31,30,31,31,30,31,30,31][mo-1];
+      if(!(mo>=1&&mo<=12&&dd>=1&&dd<=dim&&hh<=23&&mi<=59&&ss<=59))calBad=true;
+    }
+    if(!isFinite(tms)||calBad){errors.push("row "+rowNo+": invalid calendar timestamp (no silent normalisation)");continue;}
+    if(!numRe.test(parts[1])||!numRe.test(parts[2])){errors.push("row "+rowNo+": pressure/flow must be plain numbers");continue;}
+    var p=Number(parts[1]), fl=Number(parts[2]);
+    if(!isFinite(p)||!isFinite(fl)||p>1e12||fl>1e12){errors.push("row "+rowNo+": pressure/flow must be finite (≤1e12)");continue;}
+    if(!(p>=0)||!(fl>=0)){errors.push("row "+rowNo+": pressure/flow must be non-negative");continue;}
+    if(prevT!==null&&!(tms>prevT)){errors.push("row "+rowNo+": timestamps must strictly increase");continue;}
+    prevT=tms;
+    rows.push({ts:parts[0],t:tms,pressure:p,flow:fl});
+  }
+  if(rows.length<2&&!errors.length) errors.push("at least 2 data rows required");
+  return {rows:errors.length?[]:rows,errors:errors};
+}
+function csvStats(rows,thresh){
+  var n=rows.length, sp=0,sf=0,pMin=Infinity,pMax=-Infinity,fMin=Infinity,fMax=-Infinity,
+      exceed=0,run=0,longest=0,vol=0,pInt=0,i;
+  for(i=0;i<n;i++){
+    var r=rows[i]; sp+=r.pressure; sf+=r.flow;
+    pMin=Math.min(pMin,r.pressure);pMax=Math.max(pMax,r.pressure);
+    fMin=Math.min(fMin,r.flow);fMax=Math.max(fMax,r.flow);
+    if(r.pressure>thresh){exceed++;run++;longest=Math.max(longest,run);}else run=0;
+    if(i>0){var dtH=(r.t-rows[i-1].t)/3600000;
+      vol+=0.5*(r.flow+rows[i-1].flow)*dtH;
+      pInt+=0.5*(r.pressure+rows[i-1].pressure)*dtH;}
+  }
+  return {n:n,durationH:(rows[n-1].t-rows[0].t)/3600000,pMean:sp/n,pMin:pMin,pMax:pMax,
+    fMean:sf/n,fMin:fMin,fMax:fMax,exceed:exceed,exceedPct:100*exceed/n,longest:longest,volume:vol,pInt:pInt};
+}
+function syntheticSample(){
+  var out=["timestamp,pressure_kpa,flow_m3h"];
+  for(var h=0;h<24;h++){
+    var hh=(h<10?"0":"")+h;
+    var p=Math.round(2450+170*Math.sin(h/24*2*Math.PI)+60*Math.sin(h/5));
+    var fl=Math.round(1180+140*Math.cos(h/24*2*Math.PI)+40*Math.sin(h/3));
+    out.push("2026-12-30T"+hh+":00:00,"+p+","+fl);
+  }
+  return out.join("\n");
+}
+if(typeof module!=="undefined"&&module.exports){
+  module.exports={compute:compute,validate:validate,parseCSV:parseCSV,csvStats:csvStats,
+    syntheticSample:syntheticSample,DEFAULTS:DEFAULTS,frictionFactor:frictionFactor,systemHead:systemHead};
+}
+</script>
+
+<script>
+(function(){
+"use strict";
+var lang="ar", lastR=null, lastS=null, csvRows=[], csvSynthetic=false, sabHistory=[], inputsValid=true, lastBadKey="";
+var $=function(id){return document.getElementById(id);};
+var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function T(ar,en){return lang==="ar"?ar:en;}
+function fmt(x,d){
+  if(x===Infinity)return "∞"; if(x===-Infinity)return "−∞"; if(!isFinite(x))return "—";
+  if(d===undefined)d=2;
+  if(Math.abs(x)>=1e7||(Math.abs(x)<0.001&&x!==0))return x.toExponential(3);
+  return x.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+}
+function logEvent(ar,en){
+  var el=$("eventLog"),div=document.createElement("div");
+  div.textContent=new Date().toLocaleTimeString()+" · "+T(ar,en);
+  el.prepend(div);
+  while(el.children.length>30)el.removeChild(el.lastChild);
+}
+function readState(){
+  var s={},els=document.querySelectorAll("[data-k]");
+  for(var i=0;i<els.length;i++){
+    var k=els[i].getAttribute("data-k");
+    s[k]=(k==="headType")?els[i].value:parseFloat(els[i].value);
+  }
+  return s;
+}
+function rows(id,list){
+  $(id).innerHTML=list.map(function(r){
+    return '<div class="rrow"><div class="rl">'+T(r[0],r[1])+'</div><div class="rv">'+r[2]+' <small>'+(r[3]||"")+'</small></div></div>';
+  }).join("");
+}
+function warn(id,msgs){
+  var el=$(id);
+  if(msgs.length){el.textContent="⚠ "+msgs.join(" · ");el.classList.add("on");}
+  else{el.textContent="";el.classList.remove("on");}
+}
+function render(s,R){
+  var kpis=[
+    ["إجهاد حلقي (رقيق)","Hoop stress (thin)",fmt(R.wall.hoop,1),"MPa"],
+    ["فون ميزس Lamé","von Mises (Lamé)",fmt(R.wall.vmLame,1),"MPa"],
+    ["سماكة مطلوبة تعليمية + تآكل","Educational req. t + corr.",fmt(R.wall.tReq,2),"mm"],
+    ["ضغط انفجار تقريبي موسوم","Approx. burst (labelled)",fmt(R.wall.burst,2),"MPa"],
+    ["هامش أمان مقابل خضوع","Safety factor vs yield",fmt(R.wall.sfYield,2),"×"],
+    ["سرعة جريان","Flow velocity",fmt(R.hyd.V,3),"m/s"],
+    ["فقد احتكاك + موضعي","Friction + minor loss",fmt(R.hyd.hf+R.hyd.hm,2),"m"],
+    ["تدفق نقطة التشغيل","Operating-point flow",fmt(R.hyd.Qop,3),"m³/s"],
+    ["قدرة مضخة عند نقطة التشغيل","Pump power at op. point",fmt(R.hyd.power,1),"kW"],
+    ["اندفاع فعّال مبسّط موسوم","Effective surge (labelled)",fmt(R.surge.dPeff,3),"MPa"],
+    ["تمدد حراري حر","Free thermal expansion",fmt(R.therm.dLmm,1),"mm"],
+    ["سماكة قشرة وعاء تعليمية","Educational vessel shell t",fmt(R.vessel.tShell,2),"mm"],
+    ["عامل أمان انبعاج مبسّط (حلقات)","Simplified buckling SF (rings)",fmt(R.buck.sfRing,2),"×"],
+    ["ضرر Miner للكلال","Fatigue Miner damage",fmt(R.fat.miner,4),"—"]
+  ];
+  $("kpiGrid").innerHTML=kpis.map(function(k){
+    return '<div class="kpi"><div class="kl">'+T(k[0],k[1])+'</div><div class="kv">'+k[2]+'</div><div class="ku">'+k[3]+'</div></div>';
+  }).join("");
+  rows("res1",[
+    ["إجهاد حلقي رقيق σh","Thin hoop σh",fmt(R.wall.hoop),"MPa"],
+    ["إجهاد طولي σl","Longitudinal σl",fmt(R.wall.long),"MPa"],
+    ["فون ميزس رقيق","Thin von Mises",fmt(R.wall.vmThin),"MPa"],
+    ["Lamé حلقي عند الداخل","Lamé hoop at bore",fmt(R.wall.lameHoop),"MPa"],
+    ["Lamé شعاعي عند الداخل","Lamé radial at bore",fmt(R.wall.lameRad),"MPa"],
+    ["Lamé طولي (أطراف مغلقة)","Lamé longitudinal (closed)",fmt(R.wall.lameLong),"MPa"],
+    ["فون ميزس Lamé","Lamé von Mises",fmt(R.wall.vmLame),"MPa"],
+    ["سماكة ضغط مطلوبة تعليمية","Educational pressure t",fmt(R.wall.tReqP),"mm"],
+    ["+ بدل تآكل = مطلوبة كلية"," + corrosion = total req.",fmt(R.wall.tReq),"mm"],
+    ["انفجار تقريبي موسوم","Approx. burst (labelled)",fmt(R.wall.burst),"MPa"],
+    ["نسبة انفجار/تشغيل","Burst / operating",fmt(R.wall.burstRatio),"×"],
+    ["هامش مقابل خضوع","SF vs yield",fmt(R.wall.sfYield),"×"],
+    ["عمر متبقٍّ تعليمي بمعدل التآكل","Educational remaining life",fmt(R.wall.remainLife,1),T("سنة","yr")],
+    ["نسبة قطر/سماكة","Diameter/thickness",fmt(R.wall.ratioDt,1),"—"]]);
+  warn("warn1",[].concat(
+    R.wall.vmLame>=s.yieldS?[T("فون ميزس بلغ/تجاوز الخضوع","von Mises at/above yield")]:[],
+    s.t<R.wall.tReq?[T("السماكة الفعلية أقل من المطلوبة التعليمية + التآكل","Actual t below educational required + corrosion")]:[],
+    R.wall.remainLife<=0?[T("العمر المتبقي التعليمي سالب","Educational remaining life is negative")]:[]));
+  rows("res2",[
+    ["مساحة مقطع","Flow area",fmt(R.hyd.A,4),"m²"],
+    ["سرعة","Velocity",fmt(R.hyd.V,3),"m/s"],
+    ["رينولدز","Reynolds",fmt(R.hyd.Re,0),"—"],
+    ["عامل احتكاك f (كولبروك)","Friction factor f (Colebrook)",fmt(R.hyd.f,5),"—"],
+    ["فقد احتكاك hf","Friction loss hf",fmt(R.hyd.hf),"m"],
+    ["فقد موضعي hm","Minor loss hm",fmt(R.hyd.hm),"m"],
+    ["رفع نظام عند Q","System head at Q",fmt(R.hyd.hSys),"m"],
+    ["رفع مضخة عند Q","Pump head at Q",fmt(R.hyd.pumpAtQ),"m"],
+    ["تدفق نقطة تشغيل","Operating flow",fmt(R.hyd.Qop,3),"m³/s"],
+    ["رفع نقطة تشغيل","Operating head",R.hyd.Qop>0?fmt(R.hyd.Hop):"—","m"],
+    ["سرعة عند نقطة تشغيل","Velocity at op. point",fmt(R.hyd.Vop,3),"m/s"],
+    ["قدرة عمود عند نقطة تشغيل","Shaft power at op. point",fmt(R.hyd.power,1),"kW"],
+    ["طاقة يومية","Daily energy",fmt(R.hyd.energyDay,0),"kWh"],
+    ["كلفة يومية / سنوية","Daily / yearly cost",fmt(R.hyd.costDay)+ " / "+fmt(R.hyd.costYear,0),"$"],
+    ["هبوط ضغط احتكاك+موضعي","Friction+minor ΔP",fmt(R.hyd.dpFric,3),"MPa"]]);
+  warn("warn2",[].concat(
+    R.hyd.V>3?[T("سرعة عالية >3 m/s — راجع التآكل/الضوضاء تعليمياً","High velocity >3 m/s — check erosion/noise educationally")]:[],
+    (R.hyd.Qop===0&&s.pumpH0<=s.staticH)?[T("المضخة لا تتغلب على الرفع الساكن — لا نقطة تشغيل","Pump cannot overcome static head — no operating point")]:[],
+    R.hyd.Re<2300?[T("جريان صفائحي: f=64/Re","Laminar flow: f=64/Re")]:[],
+    (R.hyd.Re>=2300&&R.hyd.Re<4000)?[T("منطقة انتقالية 2300–4000: عامل احتكاك ممزوج موسوم، عدم يقين عالٍ","Transitional 2300–4000: labelled blended friction, high uncertainty")]:[],
+    R.hyd.pumpAtQ<0?[T("رفع مضخة سالب عند Q — خارج مجال المنحنى","Negative pump head at Q — beyond curve runout")]:[],
+    R.noIntersect?[T("لا تقاطع مضخة/نظام ضمن مجال البحث — لا نقطة تشغيل","No pump/system intersection in search range — no operating point")]:[],
+    Math.abs(s.D-2*s.Ri)>1?[T("تنبيه هندسة: D في القسم 2 لا يساوي 2Ri في القسم 1 — كل قسم يستخدم مدخله","Geometry note: D in section 2 differs from 2Ri in section 1 — each section uses its own input")]:[]));
+  rows("res3",[
+    ["سرعة موجة a","Wave speed a",fmt(R.surge.a,0),"m/s"],
+    ["Joukowsky ΔP فوري","Instant Joukowsky ΔP",fmt(R.surge.dP,3),"MPa"],
+    ["ΔH مكافئ","Equivalent ΔH",fmt(R.surge.dH,1),"m"],
+    ["زمن إغلاق حرج 2L/a","Critical closure 2L/a",fmt(R.surge.tCrit,2),"s"],
+    ["عامل تخفيف مبسّط موسوم","Simplified relief factor",fmt(R.surge.relief,3),"—"],
+    ["اندفاع فعّال مبسّط","Effective surge (simplified)",fmt(R.surge.dPeff,3),"MPa"],
+    ["أقصى ضغط","Maximum pressure",fmt(R.surge.pMax,3),"MPa"],
+    ["إجهاد حلقي عند الأقصى","Hoop at max pressure",fmt(R.surge.hoopMax,1),"MPa"]]);
+  warn("warn3",[].concat(
+    s.tClose<=R.surge.tCrit?[T("إغلاق سريع: اندفاع Joukowsky كامل تقريباً","Fast closure: near-full Joukowsky surge")]:[],
+    R.surge.hoopMax>=s.yieldS?[T("إجهاد الاندفاع بلغ الخضوع","Surge hoop reaches yield")]:[]));
+  rows("res4",[
+    ["تمدد حر ΔL","Free expansion ΔL",fmt(R.therm.dLmm,1),"mm"],
+    ["إجهاد تقييد كامل مبسّط","Fully restrained stress (simpl.)",fmt(R.therm.sigRest,1),"MPa"],
+    ["طول ساق حلقة مبسّط موسوم","Loop leg (labelled simplified)",fmt(R.therm.loopLeg,2),"m"],
+    ["كتلة لكل متر (فولاذ+سائل+عزل)","Mass per metre (steel+fluid+insul.)",fmt(R.therm.massPerM,1),"kg/m"],
+    ["وزن موزع w","Distributed weight w",fmt(R.therm.w,0),"N/m"],
+    ["عزم قصور I","Second moment I",fmt(R.therm.I,6),"m⁴"],
+    ["مسافة دعامات مبسّطة (L/240)","Support span (simplified, L/240)",fmt(R.therm.span,2),"m"],
+    ["إجهاد انحناء عند تلك المسافة","Bending stress at that span",fmt(R.therm.bendStress,1),"MPa"]]);
+  warn("warn4",[].concat(
+    Math.abs(R.therm.sigRest)>=s.yieldS?[T("إجهاد التقييد الكامل بلغ الخضوع — يلزم مرونة/حلقة","Fully restrained stress reaches yield — flexibility/loop needed")]:[],
+    R.therm.bendStress>s.bendAllow?[T("إجهاد انحناء الدعامات تجاوز المسموح التعليمي — قصّر المسافة","Support bending stress exceeds educational allowable — shorten span")]:[]));
+  warn("warn5",[].concat(
+    R.vessel.padRatio<1?[T("مساحة التقوية التعليمية غير كافية","Educational reinforcement area insufficient")]:[],
+    R.vessel.legStress>=s.yieldS?[T("إجهاد الأرجل المبسّط بلغ/تجاوز الخضوع","Simplified leg stress at/above yield")]:[],
+    s.padW>s.vD*500?[T("امتداد لوح التقوية أكبر من نصف قطر الوعاء — نسبة تقوية مضللة","Pad extension larger than vessel radius — reinforcement ratio misleading")]:[],
+    R.vessel.tShell>0.1*s.vD*500?[T("سماكة قشرة كبيرة نسبة لنصف القطر — خارج مجال الجدار الرقيق التعليمي","Shell thickness large vs radius — outside thin-wall educational range")]:[]));
+  warn("warn6",[].concat(
+    R.buck.sfLong<1?[T("بدون حلقات: ضغط الانهيار المبسّط أقل من الخارجي","Unstiffened: simplified collapse below external pressure")]:[],
+    R.buck.sfRing<1.5?[T("عامل أمان الحلقات التعليمي <1.5 — قرّب الحلقات/زد السماكة","Educational ring SF <1.5 — closer rings/thicker shell")]:[],
+    Math.max(R.buck.pcrLong,R.buck.pcrRing)*s.vD*1000/(2*s.buckT)>=s.yieldS?[T("ضغط انهيار مرن مبسّط فوق الخضوع — النموذج المرن خارج مجاله","Simplified elastic collapse above yield — elastic model out of range")]:[]));
+  rows("res7",[
+    ["ضغط تنفيس مطلق P1 تعليمي","Educational relieving P1 abs",fmt(R.psv.P1,3),"MPa"],
+    ["تدفق كتلي مخنوق مثالي G","Ideal choked mass flux G",fmt(R.psv.flux,0),"kg/m²·s"],
+    ["مساحة فوهة مبسّطة جداً","Very simplified orifice area",fmt(R.psv.areaMm2,0),"mm²"],
+    ["قطر مكافئ","Equivalent diameter",fmt(R.psv.deq,1),"mm"],
+    ["حمل هيدروستاتيكي فلنجة مبسّط","Flange hydrostatic load (simpl.)",fmt(R.psv.fHydro/1000,1),"kN"],
+    ["حمل برغي مع شد مسبق تعليمي","Per-bolt load incl. preload (educ.)",fmt(R.psv.boltLoad/1000,1),"kN"],
+    ["إجهاد برغي مبسّط","Bolt stress (simplified)",fmt(R.psv.boltStress,0),"MPa"]]);
+  warn("warn7",[T("تذكير: مساحة PSV تعليمية مبسّطة جداً — ليست تحجيماً معتمداً أبداً","Reminder: PSV area is very simplified educational — never certified sizing")].concat(
+    R.psv.boltStress>=s.yieldS?[T("إجهاد برغي مبسّط بلغ/تجاوز الخضوع","Simplified bolt stress at/above yield")]:[]));
+  rows("res8",[
+    ["N كتلة 1 (S–N تعليمي)","Block 1 N (educational S–N)",fmt(R.fat.Ns[0],0),T("دورة","cycles")],
+    ["N كتلة 2","Block 2 N",fmt(R.fat.Ns[1],0),T("دورة","cycles")],
+    ["N كتلة 3","Block 3 N",fmt(R.fat.Ns[2],0),T("دورة","cycles")],
+    ["ضرر Miner الكلي","Total Miner damage",fmt(R.fat.miner,4),"—"],
+    ["دورات Paris a0→ac تعليمية","Paris cycles a0→ac (educational)",fmt(R.fat.parisCycles,0),T("دورة","cycles")],
+    ["عمر Paris بالسنوات","Paris life in years",fmt(R.fat.parisYears,1),T("سنة","yr")],
+    ["ضغط فحص هيدروستاتيكي تعليمي","Educational hydrotest pressure",fmt(R.fat.pTest,2),"MPa"],
+    ["إجهاد حلقي عند الفحص","Hoop at hydrotest",fmt(R.fat.hoopTest,1),"MPa"],
+    ["نسبة إجهاد فحص/خضوع","Hydrotest hoop/yield",fmt(R.fat.testYieldRatio,3),"—"]]);
+  warn("warn8",[].concat(
+    R.fat.miner>=1?[T("ضرر Miner ≥1 تعليمياً — عمر كلال مستهلك","Miner damage ≥1 educationally — fatigue life consumed")]:[],
+    R.fat.testYieldRatio>=1?[T("إجهاد الفحص التعليمي بلغ الخضوع","Educational hydrotest hoop reaches yield")]:[],
+    s.ac>=s.t?[T("الشق الحرج ac بلغ/تجاوز سماكة الجدار t — اختراق جدار","Critical crack ac at/above wall thickness t — through-wall")]:[],
+    s.hydroF<1?[T("عامل فحص هيدروستاتيكي <1 — ضغط فحص دون التشغيل","Hydrotest factor <1 — test pressure below operating")]:[]));
+  drawCharts(s,R);
+}
+function setupCanvas(cv){
+  var dpr=Math.min(window.devicePixelRatio||1,2), w=cv.clientWidth||600, h=cv.clientHeight||230;
+  cv.width=w*dpr; cv.height=h*dpr;
+  var ctx=cv.getContext("2d"); ctx.setTransform(dpr,0,0,dpr,0,0);
+  return {ctx:ctx,w:w,h:h};
+}
+function lineChart(cv,series,xLabel,yLabel){
+  if(!cv)return; var c=setupCanvas(cv),ctx=c.ctx,pad=44;
+  ctx.clearRect(0,0,c.w,c.h);
+  var xmin=Infinity,xmax=-Infinity,ymin=Infinity,ymax=-Infinity;
+  series.forEach(function(sr){sr.pts.forEach(function(p){
+    xmin=Math.min(xmin,p[0]);xmax=Math.max(xmax,p[0]);
+    ymin=Math.min(ymin,p[1]);ymax=Math.max(ymax,p[1]);});});
+  if(!isFinite(xmin)||xmax===xmin)return;
+  if(ymax===ymin){ymax+=Math.abs(ymax)*0.1+1;ymin-=Math.abs(ymin)*0.1+1;}
+  ymin=Math.min(ymin,0); var ypad=(ymax-ymin)*0.08; ymax+=ypad;
+  function X(x){return pad+(x-xmin)/(xmax-xmin)*(c.w-pad-14);}
+  function Y(y){return c.h-32-(y-ymin)/(ymax-ymin)*(c.h-56);}
+  ctx.strokeStyle="rgba(56,189,248,.25)";ctx.fillStyle="#9db8d6";ctx.font="11px sans-serif";
+  ctx.beginPath();ctx.moveTo(pad,12);ctx.lineTo(pad,c.h-32);ctx.lineTo(c.w-14,c.h-32);ctx.stroke();
+  ctx.fillText(fmt(ymax,1),4,18);ctx.fillText(fmt(ymin,1),4,c.h-34);
+  ctx.fillText(fmt(xmin,2),pad,c.h-18);ctx.fillText(fmt(xmax,2),c.w-64,c.h-18);
+  ctx.fillText(xLabel,c.w-120,c.h-6);ctx.fillText(yLabel,pad+4,18);
+  series.forEach(function(sr,si){
+    ctx.strokeStyle=sr.color;ctx.lineWidth=2.4;ctx.beginPath();
+    sr.pts.forEach(function(p,i){var x=X(p[0]),y=Y(p[1]); if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);});
+    ctx.stroke();
+    if(sr.dots)sr.pts.forEach(function(p){ctx.fillStyle=sr.color;ctx.beginPath();ctx.arc(X(p[0]),Y(p[1]),4,0,7);ctx.fill();});
+    ctx.fillStyle=sr.color;
+    if(c.w<520)ctx.fillText(sr.name,pad+8,32+si*14);
+    else ctx.fillText(sr.name,pad+8+si*150,32);
+  });
+}
+function drawCharts(s,R){
+  var qmax=Math.max(R.hyd.Qop*1.45,s.Q*1.45,0.05), sys=[],pump=[],i,q;
+  for(i=0;i<=40;i++){q=qmax*i/40;sys.push([q,systemHead(s,q)]);pump.push([q,Math.max(0,s.pumpH0-s.pumpK*q*q)]);}
+  var ser=[{name:T("منحنى نظام","System"),color:"#34d399",pts:sys},
+           {name:T("منحنى مضخة","Pump"),color:"#38bdf8",pts:pump}];
+  if(R.hyd.Qop>0)ser.push({name:T("نقطة تشغيل","Op. point"),color:"#fbbf24",pts:[[R.hyd.Qop,R.hyd.Hop]],dots:true});
+  lineChart($("chartPump"),ser,"Q (m³/s)","H (m)");
+  lineChart($("chartDash"),ser,"Q (m³/s)","H (m)");
+  var surge=[];for(i=0;i<=40;i++){var t=4*R.surge.tCrit*i/40;surge.push([t,s.pStatic+R.surge.dPeff*Math.exp(-t/(2*R.surge.tCrit))]);}
+  lineChart($("chartSurge"),[{name:T("ضغط اندفاع مبسّط موسوم","Simplified surge pressure"),color:"#a78bfa",pts:surge}],"t (s)","P (MPa)");
+  var sn=[];for(i=0;i<=40;i++){var ds=30*Math.pow(10,i/40*1.1);sn.push([Math.log10(s.snC/Math.pow(ds,s.snM)),ds]);}
+  lineChart($("chartFatigue"),[{name:"S–N log10(N)",color:"#38bdf8",pts:sn},
+    {name:T("دورات مطبقة","Applied cycles"),color:"#f87171",dots:true,pts:[[s.n1,s.ds1],[s.n2,s.ds2],[s.n3,s.ds3]].filter(function(p){return p[0]>0&&p[1]>0;}).map(function(p){return [Math.log10(p[0]),p[1]];})}],
+    "log10(N)","Δσ (MPa)");
+  drawVessel(s,R);
+  if(csvRows.length)drawCsv();
+}
+function drawVessel(s,R){
+  var cv=$("chartVessel");if(!cv)return;var c=setupCanvas(cv),ctx=c.ctx;
+  ctx.clearRect(0,0,c.w,c.h);
+  var x0=c.w*0.16,y0=c.h*0.24,w=c.w*0.68,h=c.h*0.44;
+  var grad=ctx.createLinearGradient(x0,y0,x0,y0+h);
+  grad.addColorStop(0,"rgba(56,189,248,.5)");grad.addColorStop(.55,"rgba(52,211,153,.35)");grad.addColorStop(1,"rgba(167,139,250,.45)");
+  ctx.fillStyle=grad;ctx.strokeStyle="#38bdf8";ctx.lineWidth=2.5;
+  var bulge=Math.min(s.headType==="flat"?0:(s.headType==="hemi"?h*0.5:h*0.28),x0-2,c.w-(x0+w)-2);
+  ctx.beginPath();
+  ctx.moveTo(x0,y0);ctx.lineTo(x0+w,y0);
+  if(bulge>0)ctx.ellipse(x0+w,y0+h/2,bulge,h/2,0,-Math.PI/2,Math.PI/2);else ctx.lineTo(x0+w,y0+h);
+  ctx.lineTo(x0,y0+h);
+  if(bulge>0)ctx.ellipse(x0,y0+h/2,bulge,h/2,0,Math.PI/2,Math.PI*1.5);else ctx.lineTo(x0,y0);
+  ctx.closePath();ctx.fill();ctx.stroke();
+  ctx.strokeStyle="#fbbf24";ctx.lineWidth=4;
+  ctx.beginPath();ctx.moveTo(x0+w*0.5,y0);ctx.lineTo(x0+w*0.5,y0-26);ctx.stroke();
+  ctx.fillStyle="#e8f3ff";ctx.font="bold 13px sans-serif";
+  ctx.font="bold 11px sans-serif";
+  ctx.fillText("Dv="+fmt(s.vD,2)+"m L="+fmt(s.vL,1)+"m Pv="+fmt(s.vP,2)+"MPa t="+fmt(R.vessel.tShell,1)+"mm",Math.min(x0,Math.max(4,c.w-250)),y0+h+34);
+  ctx.fillText(T("فتحة","Nozzle")+" ⌀"+fmt(s.nozD,0)+" mm",x0+w*0.5+8,y0-28);
+  ctx.strokeStyle="#9db8d6";ctx.lineWidth=5;
+  var nLegsDraw=Math.min(s.legs,6);
+  for(var li=0;li<nLegsDraw;li++){var fx=nLegsDraw===1?0.5:0.14+0.72*li/(nLegsDraw-1);
+    ctx.beginPath();ctx.moveTo(x0+w*fx,y0+h);ctx.lineTo(x0+w*fx,y0+h+22);ctx.stroke();}
+}
+function drawCsv(){
+  var t0=csvRows[0].t;
+  lineChart($("chartCsv"),[
+    {name:T("ضغط kPa","Pressure kPa"),color:"#38bdf8",pts:csvRows.map(function(r){return [(r.t-t0)/3600000,r.pressure];})},
+    {name:T("تدفق m³/h","Flow m³/h"),color:"#34d399",pts:csvRows.map(function(r){return [(r.t-t0)/3600000,r.flow];})}],
+    T("ساعات","hours"),"kPa / m³/h");
+}
+function update(){
+  var s=readState(), bad=validate(s);
+  var banner=$("invalidBanner");
+  document.querySelectorAll("[data-k]").forEach(function(el){
+    var k=el.getAttribute("data-k"), isBad=bad.indexOf(k)>=0;
+    el.setAttribute("aria-invalid",isBad?"true":"false");
+    el.style.borderColor=isBad?"#f87171":"";
+  });
+  if(bad.length){
+    inputsValid=false;
+    banner.textContent=T("⚠ مدخلات غير صالحة: ","⚠ Invalid inputs: ")+bad.join(", ")+
+      T(" — النتائج المعروضة من آخر حساب صالح ولا تُصدَّر."," — shown results are from the last valid calculation and cannot be exported.");
+    banner.classList.add("on");
+    var bk=bad.join(",");
+    if(bk!==lastBadKey){logEvent("مدخلات غير صالحة: "+bk,"Invalid inputs: "+bk);lastBadKey=bk;}
+    return;
+  }
+  inputsValid=true; lastBadKey="";
+  banner.textContent=""; banner.classList.remove("on");
+  lastS=s; lastR=compute(s); render(s,lastR);
+  if(csvRows.length)renderCsvStats();
+}
+function renderCsvStats(){
+  if(!csvRows.length||!lastS)return;
+  var st=csvStats(csvRows,lastS.csvThresh);
+  rows("res9",[
+    ["عدد صفوف","Rows",fmt(st.n,0),"—"],
+    ["مدة سلسلة","Duration",fmt(st.durationH,2),"h"],
+    ["ضغط متوسط / أدنى / أقصى","Pressure mean/min/max",fmt(st.pMean,0)+" / "+fmt(st.pMin,0)+" / "+fmt(st.pMax,0),"kPa"],
+    ["تدفق متوسط / أدنى / أقصى","Flow mean/min/max",fmt(st.fMean,0)+" / "+fmt(st.fMin,0)+" / "+fmt(st.fMax,0),"m³/h"],
+    ["تجاوزات عتبة","Threshold exceedances",fmt(st.exceed,0)+" ("+fmt(st.exceedPct,1)+"%)","—"],
+    ["أطول تتابع تجاوز","Longest exceedance run",fmt(st.longest,0),T("صف","rows")],
+    ["حجم متكامل شبه منحرف","Trapezoidal volume",fmt(st.volume,1),"m³"],
+    ["تكامل ضغط–زمن","Pressure–time integral",fmt(st.pInt,0),"kPa·h"]]);
+  drawCsv();
+}
+function analyzeCsv(){
+  var res=parseCSV($("csvText").value), err=$("csvErr");
+  if(res.errors.length){
+    csvRows=[];err.textContent="✕ "+res.errors.join(" · ");err.classList.add("on");
+    $("res9").innerHTML="";
+    var cc=$("chartCsv"); if(cc){var cx=cc.getContext("2d");cx.clearRect(0,0,cc.width,cc.height);}
+    logEvent("رفض CSV صارم: "+res.errors[0],"Strict CSV rejected: "+res.errors[0]);
+    return;
+  }
+  err.textContent="";err.classList.remove("on");
+  csvRows=res.rows; renderCsvStats();
+  logEvent("حُلّل CSV: "+csvRows.length+" صفاً"+(csvSynthetic?" (عيّنة اصطناعية موسومة)":""),
+           "CSV analysed: "+csvRows.length+" rows"+(csvSynthetic?" (labelled synthetic sample)":""));
+}
+function download(name,content,type){
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([content],{type:type}));
+  a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);
+}
+function flat(obj,prefix,out){
+  Object.keys(obj).forEach(function(k){
+    var v=obj[k],key=prefix?prefix+"."+k:k;
+    if(v&&typeof v==="object"&&!Array.isArray(v))flat(v,key,out);
+    else out.push([key,Array.isArray(v)?v.join(";"):v]);
+  });
+  return out;
+}
+function doExport(kind){
+  if(!lastR)return;
+  if(!inputsValid){
+    $("exportStatus").textContent=T("أصلح المدخلات غير الصالحة قبل التصدير","Fix invalid inputs before exporting");
+    return;
+  }
+  var payload={lab:"LAB 68 — Pipeline & Pressure Vessel Engineering Lab",
+    developer:"المطور مرتضى / Developer Mortada (MURTAZA)",
+    note:"Educational only; simplified models labelled; not design or code compliance.",
+    exportedAt:new Date().toISOString(),inputs:lastS,results:lastR,
+    csvSyntheticSample:csvSynthetic,csvRows:csvRows};
+  if(kind==="json")download("lab68-pipeline-pressure-vessel.json",
+    JSON.stringify(payload,function(k,v){return (typeof v==="number"&&!isFinite(v))?String(v):v;},2),"application/json");
+  else{
+    var lines=["meta,lab,LAB 68 Pipeline & Pressure Vessel Engineering Lab",
+      "meta,developer,Developer Mortada (MURTAZA)",
+      "meta,note,Educational only; simplified models labelled; not design or code compliance; PSV area not certified sizing",
+      "meta,csvSyntheticSample,"+csvSynthetic,
+      "meta,exportedAt,"+new Date().toISOString(),
+      "meta,developerAr,المطور مرتضى",
+      "meta,units,inputs/results keys carry units in the lab UI; csv rows are pressure_kpa;flow_m3h",
+      "section,key,value"];
+    flat(lastS,"inputs",[]).concat(flat(lastR,"results",[])).forEach(function(r){
+      lines.push(r[0].split(".")[0]+","+r[0]+","+r[1]);});
+    csvRows.forEach(function(r){lines.push("csv,"+r.ts+","+r.pressure+";"+r.flow);});
+    download("lab68-pipeline-pressure-vessel.csv",lines.join("\n"),"text/csv");
+  }
+  $("exportStatus").textContent=T("تم التصدير ✓","Exported ✓");
+  logEvent("صُدّر "+kind.toUpperCase(),"Exported "+kind.toUpperCase());
+}
+/* Language */
+function setLang(l){
+  lang=l;
+  document.documentElement.lang=l==="ar"?"ar":"en";
+  document.documentElement.dir=l==="ar"?"rtl":"ltr";
+  document.querySelectorAll("[data-ar]").forEach(function(el){
+    el.textContent=l==="ar"?el.getAttribute("data-ar"):el.getAttribute("data-en");
+  });
+  $("langBtn").textContent=l==="ar"?"English":"العربية";
+  document.querySelectorAll("[data-aria-ar]").forEach(function(el){
+    el.setAttribute("aria-label",l==="ar"?el.getAttribute("data-aria-ar"):el.getAttribute("data-aria-en"));});
+  document.title=l==="ar"?"LAB 68 — مختبر هندسة خطوط الأنابيب وأوعية الضغط — المطور مرتضى":
+    "LAB 68 — Pipeline & Pressure Vessel Engineering Lab — Developer Mortada";
+  $("exportStatus").textContent="";
+  $("sabInput").placeholder=T("اسأل صابونة عن المختبر أو أي سؤال عام…","Ask Sabouna about the lab or anything…");
+  buildQuick();
+  if(lastS&&lastR){render(lastS,lastR);if(csvRows.length)renderCsvStats();}
+  logEvent("بُدّلت اللغة إلى العربية","Language switched to English");
+}
+/* Sabouna */
+function sabAdd(text,who){
+  var d=document.createElement("div");d.className="msg "+who;d.textContent=text;
+  $("sabMsgs").appendChild(d);$("sabMsgs").scrollTop=1e9;return d;
+}
+function localAnswer(q){
+  if(!lastR)return null;
+  var s=q.toLowerCase(),R=lastR;
+  function has(){for(var i=0;i<arguments.length;i++)if(s.indexOf(arguments[i])>=0)return true;return false;}
+  if(has("من صنعك","من طورك","من أنت","من مطورك","who made you","who developed you","who are you","ما اسمك","what is your name"))return T(
+    "أنا صابونة AI، طوّرني المطور مرتضى / Developer Mortada.",
+    "I am Sabouna AI, developed by Developer Mortada (المطور مرتضى).");
+  if(has("ما هذا المختبر","ما هذا المشروع","what is this lab","about this lab","عن هذا المختبر"))return T(
+    "LAB 68 مختبر هندسة خطوط الأنابيب وأوعية الضغط من المطور مرتضى: 9 أقسام حية من جدار الأنبوب والمضخة والمطرقة المائية إلى وعاء الضغط والكلال وCSV الصارم. تعليمي فقط والنماذج المبسّطة موسومة.",
+    "LAB 68 is Developer Mortada's Pipeline & Pressure Vessel Engineering Lab: 9 live sections from pipe wall, pump and water hammer to vessel, fatigue and strict CSV. Educational only, simplified models labelled.");
+  if(has("كيف أستخدم المختبر","كيف استخدم المختبر","طريقة استخدام المختبر","how to use this lab","how do i use this lab"))return T(
+    "غيّر أي مدخل في الأقسام التسعة وستتحدث لوحة الـ14 مؤشراً والرسوم فوراً. الصق CSV في القسم 9 أو حمّل العيّنة الاصطناعية الموسومة، وصدّر CSV/JSON من لوحة التحكم.",
+    "Change any input in the nine sections and the 14-KPI dashboard and charts update instantly. Paste CSV in section 9 or load the labelled synthetic sample, and export CSV/JSON from the dashboard.");
+  if(has("إجهاد الجدار","إجهاد حلقي","hoop stress","wall stress","سماكة مطلوبة","required thickness"))return T(
+    "حالياً: إجهاد حلقي رقيق "+fmt(R.wall.hoop,1)+" MPa، فون ميزس Lamé "+fmt(R.wall.vmLame,1)+" MPa، سماكة مطلوبة تعليمية + تآكل "+fmt(R.wall.tReq,2)+" mm، هامش مقابل خضوع "+fmt(R.wall.sfYield,2)+"×.",
+    "Currently: thin hoop "+fmt(R.wall.hoop,1)+" MPa, Lamé von Mises "+fmt(R.wall.vmLame,1)+" MPa, educational required t + corrosion "+fmt(R.wall.tReq,2)+" mm, SF vs yield "+fmt(R.wall.sfYield,2)+"×.");
+  if(has("مضخة","pump","هيدروليك","hydraulic","نقطة تشغيل"))return T(
+    "نقطة التشغيل الحالية: تدفق "+fmt(R.hyd.Qop,3)+" m³/s عند رفع "+fmt(R.hyd.Hop,1)+" m، قدرة "+fmt(R.hyd.power,1)+" kW، سرعة تصميم "+fmt(R.hyd.V,2)+" m/s وRe="+fmt(R.hyd.Re,0)+".",
+    "Current operating point: "+fmt(R.hyd.Qop,3)+" m³/s at "+fmt(R.hyd.Hop,1)+" m head, "+fmt(R.hyd.power,1)+" kW, design velocity "+fmt(R.hyd.V,2)+" m/s, Re="+fmt(R.hyd.Re,0)+".");
+  if(has("مطرقة مائية","water hammer","joukowsky","اندفاع الضغط"))return T(
+    "سرعة الموجة "+fmt(R.surge.a,0)+" m/s، اندفاع Joukowsky فوري "+fmt(R.surge.dP,3)+" MPa، وبعد تخفيف الإغلاق البطيء المبسّط الموسوم "+fmt(R.surge.dPeff,3)+" MPa، أقصى ضغط "+fmt(R.surge.pMax,2)+" MPa.",
+    "Wave speed "+fmt(R.surge.a,0)+" m/s, instant Joukowsky "+fmt(R.surge.dP,3)+" MPa, after labelled simplified slow-closure relief "+fmt(R.surge.dPeff,3)+" MPa, max pressure "+fmt(R.surge.pMax,2)+" MPa.");
+  if(has("وعاء الضغط","pressure vessel","رأس الوعاء","vessel head"))return T(
+    "وعاء الحالي: سماكة قشرة تعليمية "+fmt(R.vessel.tShell,2)+" mm، حجم "+fmt(R.vessel.volume,2)+" m³، كتلة ممتلئاً "+fmt(R.vessel.totalMass,0)+" kg، نسبة تقوية فتحة "+fmt(R.vessel.padRatio,2)+"×.",
+    "Current vessel: educational shell t "+fmt(R.vessel.tShell,2)+" mm, volume "+fmt(R.vessel.volume,2)+" m³, full mass "+fmt(R.vessel.totalMass,0)+" kg, nozzle reinforcement ratio "+fmt(R.vessel.padRatio,2)+"×.");
+  if(has("صمام أمان","psv","relief valve","فلنجة","flange bolt","براغي الفلنجة"))return T(
+    "مساحة فوهة PSV المبسّطة جداً تعليمياً "+fmt(R.psv.areaMm2,0)+" mm² (قطر مكافئ "+fmt(R.psv.deq,1)+" mm) — ليست تحجيماً معتمداً. حمل برغي الفلنجة المبسّط "+fmt(R.psv.boltLoad/1000,1)+" kN.",
+    "Very simplified educational PSV area "+fmt(R.psv.areaMm2,0)+" mm² (equivalent diameter "+fmt(R.psv.deq,1)+" mm) — not certified sizing. Simplified flange bolt load "+fmt(R.psv.boltLoad/1000,1)+" kN.");
+  if(has("كلال","fatigue","miner","paris crack","نمو الشق","crack growth"))return T(
+    "ضرر Miner الحالي "+fmt(R.fat.miner,4)+"، ودورات Paris التعليمية a0→ac هي "+fmt(R.fat.parisCycles,0)+" دورة ("+fmt(R.fat.parisYears,1)+" سنة).",
+    "Current Miner damage "+fmt(R.fat.miner,4)+", educational Paris cycles a0→ac "+fmt(R.fat.parisCycles,0)+" ("+fmt(R.fat.parisYears,1)+" years).");
+  if(has("تمدد حراري","thermal expansion","دعامات الأنبوب","pipe support"))return T(
+    "تمدد حر "+fmt(R.therm.dLmm,1)+" mm، إجهاد تقييد كامل مبسّط "+fmt(R.therm.sigRest,0)+" MPa، ساق حلقة مبسّطة "+fmt(R.therm.loopLeg,2)+" m، مسافة دعامات مبسّطة "+fmt(R.therm.span,2)+" m.",
+    "Free expansion "+fmt(R.therm.dLmm,1)+" mm, simplified fully restrained stress "+fmt(R.therm.sigRest,0)+" MPa, simplified loop leg "+fmt(R.therm.loopLeg,2)+" m, simplified support span "+fmt(R.therm.span,2)+" m.");
+  if(has("انبعاج","buckling","ضغط خارجي","external pressure"))return T(
+    "انهيار مبسّط بدون حلقات "+fmt(R.buck.pcrLong,3)+" MPa (SF "+fmt(R.buck.sfLong,2)+") وبين الحلقات "+fmt(R.buck.pcrRing,3)+" MPa (SF "+fmt(R.buck.sfRing,2)+") — تعليمي وحساس للعيوب.",
+    "Simplified collapse unstiffened "+fmt(R.buck.pcrLong,3)+" MPa (SF "+fmt(R.buck.sfLong,2)+"), between rings "+fmt(R.buck.pcrRing,3)+" MPa (SF "+fmt(R.buck.sfRing,2)+") — educational and imperfection-sensitive.");
+  if(has("أقصى ضغط اندفاع","أقصى ضغط في الخط","max surge pressure","maximum surge"))return T(
+    "أقصى ضغط بعد الاندفاع المبسّط الموسوم "+fmt(R.surge.pMax,3)+" MPa، وضغط التشغيل الحالي "+fmt(lastS.P,2)+" MPa.",
+    "Maximum pressure after the labelled simplified surge is "+fmt(R.surge.pMax,3)+" MPa; current operating pressure "+fmt(lastS.P,2)+" MPa.");
+  if(has("بدل التآكل","معدل التآكل","عمر التآكل","corrosion allowance","corrosion rate"))return T(
+    "بدل التآكل "+fmt(lastS.corr,1)+" mm بمعدل "+fmt(lastS.corrRate,3)+" mm/سنة، والعمر المتبقي التعليمي "+fmt(R.wall.remainLife,1)+" سنة.",
+    "Corrosion allowance "+fmt(lastS.corr,1)+" mm at "+fmt(lastS.corrRate,3)+" mm/year; educational remaining life "+fmt(R.wall.remainLife,1)+" years.");
+  if(has("csv"))return T(
+    csvRows.length?("CSV الحالي: "+csvRows.length+" صفاً"+(csvSynthetic?" (عيّنة اصطناعية موسومة)":"")+"."):"لا CSV محللاً بعد — الصقه في القسم 9 بترويسة timestamp,pressure_kpa,flow_m3h أو حمّل العيّنة الاصطناعية الموسومة.",
+    csvRows.length?("Current CSV: "+csvRows.length+" rows"+(csvSynthetic?" (labelled synthetic sample)":"")+"."):"No CSV analysed yet — paste it in section 9 with header timestamp,pressure_kpa,flow_m3h or load the labelled synthetic sample.");
+  if(has("لوحة التحكم","dashboard","مؤشرات اللوحة","kpi"))return T(
+    "لوحة التحكم أعلى الصفحة: 14 مؤشراً حياً أبرزها إجهاد حلقي "+fmt(R.wall.hoop,1)+" MPa وتدفق نقطة تشغيل "+fmt(R.hyd.Qop,3)+" m³/s وضرر Miner "+fmt(R.fat.miner,4)+".",
+    "The dashboard at the top shows 14 live KPIs, notably hoop "+fmt(R.wall.hoop,1)+" MPa, operating flow "+fmt(R.hyd.Qop,3)+" m³/s and Miner damage "+fmt(R.fat.miner,4)+".");
+  return null;
+}
+function buildQuick(){
+  var qs=T(["ما هذا المختبر؟","كيف أستخدمه؟","ما إجهاد الجدار الحالي؟","ما نقطة تشغيل المضخة؟"],
+           ["What is this lab?","How do I use it?","Current wall stress?","Pump operating point?"]);
+  $("sabQuick").innerHTML="";
+  qs.forEach(function(q){
+    var b=document.createElement("button");b.type="button";b.textContent=q;
+    b.onclick=function(){askSab(q);};$("sabQuick").appendChild(b);
+  });
+}
+var sabBusy=false;
+function askSab(q){
+  if(sabBusy)return;
+  q=(q||$("sabInput").value).trim(); if(!q)return;
+  $("sabInput").value=""; sabAdd(q,"me");
+  var local=localAnswer(q);
+  if(local){sabAdd(local,"bot");return;} /* local live-data answers stay on device */
+  var thinking=sabAdd(T("صابونة تفكّر…","Sabouna is thinking…"),"bot");
+  sabBusy=true; $("sabSend").disabled=true;
+  var ctrl=(typeof AbortController!=="undefined")?new AbortController():null;
+  var timer=ctrl?setTimeout(function(){ctrl.abort();},20000):null;
+  fetch("https://sabouna-ai-production.up.railway.app/api/assistant/chat",{
+    signal:ctrl?ctrl.signal:undefined,
+    method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({message:q,project:"LAB 68 — Pipeline & Pressure Vessel Engineering Lab",
+      lang:lang,history:sabHistory.slice(-10)})
+  }).then(function(r){return r.json().catch(function(){return{};}).then(function(j){return{ok:r.ok,j:j};});})
+  .then(function(res){
+    if(timer)clearTimeout(timer); sabBusy=false; $("sabSend").disabled=false;
+    if(res.ok&&res.j&&res.j.reply){
+      thinking.textContent=res.j.reply;
+      sabHistory.push({role:"user",content:q},{role:"assistant",content:res.j.reply});
+    }else{
+      thinking.textContent=
+        T("خدمة صابونة غير متاحة حالياً — جرّب سؤالاً عن المختبر وسأجيب محلياً من بياناتك الحية.",
+          "The Sabouna service is unavailable right now — ask about the lab and I will answer locally from your live data.");
+    }
+  }).catch(function(){
+    if(timer)clearTimeout(timer); sabBusy=false; $("sabSend").disabled=false;
+    thinking.textContent=T("تعذّر الاتصال بخدمة صابونة — أسئلة المختبر تُجاب محلياً من بياناتك الحية.",
+      "Could not reach the Sabouna service — lab questions are answered locally from your live data.");
+  });
+}
+/* Hero + background animation (v2 living hero, content always visible) */
+var particles=[],t0=performance.now();
+function initParticles(){
+  var n=Math.max(26,Math.min(72,Math.round(innerWidth*innerHeight/26000)));
+  particles=[];
+  for(var i=0;i<n;i++)particles.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,
+    vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:1+Math.random()*2.2,
+    c:["#34d399","#38bdf8","#a78bfa"][i%3]});
+}
+var heroCache=null;
+function drawHero(now){
+  var cv=$("heroCanvas");if(!cv)return;
+  var dpr=Math.min(window.devicePixelRatio||1,2);
+  if(!heroCache||heroCache.w!==cv.clientWidth||heroCache.h!==cv.clientHeight){
+    cv.width=(cv.clientWidth||600)*dpr;cv.height=(cv.clientHeight||230)*dpr;
+    heroCache={w:cv.clientWidth||600,h:cv.clientHeight||230};
+  }
+  var ctx=cv.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);
+  var c={ctx:ctx,w:heroCache.w,h:heroCache.h},t=(now-t0)/1000;
+  ctx.clearRect(0,0,c.w,c.h);
+  /* pipes */
+  for(var p=0;p<3;p++){
+    var y=c.h*(0.28+p*0.24),hgt=26-p*4;
+    var g=ctx.createLinearGradient(0,y-hgt/2,0,y+hgt/2);
+    g.addColorStop(0,"rgba(56,189,248,.15)");g.addColorStop(.5,"rgba(56,189,248,.45)");g.addColorStop(1,"rgba(8,20,38,.9)");
+    ctx.fillStyle=g;ctx.fillRect(0,y-hgt/2,c.w*0.72,hgt);
+    ctx.strokeStyle="rgba(125,211,252,.8)";ctx.lineWidth=1.6;
+    ctx.beginPath();ctx.moveTo(0,y-hgt/2);ctx.lineTo(c.w*0.72,y-hgt/2);
+    ctx.moveTo(0,y+hgt/2);ctx.lineTo(c.w*0.72,y+hgt/2);ctx.stroke();
+    /* flanges */
+    [0.18,0.42,0.66].forEach(function(fx){
+      ctx.fillStyle="rgba(167,139,250,.75)";ctx.fillRect(c.w*fx-4,y-hgt/2-7,8,hgt+14);});
+    /* flow particles */
+    for(var i=0;i<14;i++){
+      var x=((i/14)+(t*(0.05+p*0.02)))%1*c.w*0.72;
+      ctx.fillStyle=p===1?"#34d399":"#7dd3fc";
+      ctx.beginPath();ctx.arc(x,y+Math.sin(t*3+i)*3,3.2,0,7);ctx.fill();
+    }
+  }
+  /* vessel */
+  var vx=c.w*0.80,vy=c.h*0.16,vw=c.w*0.15,vh=c.h*0.68;
+  var vg=ctx.createLinearGradient(vx,vy,vx+vw,vy);
+  vg.addColorStop(0,"rgba(52,211,153,.25)");vg.addColorStop(.5,"rgba(56,189,248,.55)");vg.addColorStop(1,"rgba(167,139,250,.35)");
+  ctx.fillStyle=vg;ctx.strokeStyle="#38bdf8";ctx.lineWidth=2.5;
+  ctx.beginPath();
+  ctx.moveTo(vx,vy+vh*0.12);
+  ctx.ellipse(vx+vw/2,vy+vh*0.12,vw/2,vh*0.12,0,Math.PI,0);
+  ctx.lineTo(vx+vw,vy+vh*0.88);
+  ctx.ellipse(vx+vw/2,vy+vh*0.88,vw/2,vh*0.12,0,0,Math.PI);
+  ctx.closePath();ctx.fill();ctx.stroke();
+  for(var b2=0;b2<10;b2++){
+    var bx=vx+vw*(0.25+0.5*((b2*37)%10)/10),by=vy+vh*(0.85-((t*0.07+b2/10)%0.65));
+    ctx.fillStyle="rgba(224,242,254,.85)";ctx.beginPath();ctx.arc(bx,by,2.6,0,7);ctx.fill();
+  }
+  /* gauge */
+  var gx=c.w*0.60,gy=c.h*0.16,gr=Math.min(42,c.w*0.07);
+  ctx.fillStyle="rgba(4,12,24,.9)";ctx.strokeStyle="#34d399";ctx.lineWidth=3;
+  ctx.beginPath();ctx.arc(gx,gy,gr,0,7);ctx.fill();ctx.stroke();
+  var ang=-2.3+ (0.5+0.5*Math.sin(t*1.4))*2.6;
+  ctx.strokeStyle="#f87171";ctx.lineWidth=3.5;ctx.beginPath();
+  ctx.moveTo(gx,gy);ctx.lineTo(gx+Math.cos(ang)*gr*0.78,gy+Math.sin(ang)*gr*0.78);ctx.stroke();
+  ctx.fillStyle="#e8f3ff";ctx.font="bold 11px sans-serif";ctx.textAlign="center";
+  ctx.fillText("MPa",gx,gy+gr*0.62);ctx.textAlign="start";
+}
+function frame(now){
+  requestAnimationFrame(frame);
+  if(document.hidden)return;
+  try{ frameBody(now); }catch(e){ /* keep animation loop alive */ }
+}
+function frameBody(now){
+  var bg=$("mzCanvas"),ctx=bg.getContext("2d");
+  if(bg.width!==innerWidth||bg.height!==innerHeight){bg.width=innerWidth;bg.height=innerHeight;initParticles();}
+  ctx.clearRect(0,0,bg.width,bg.height);
+  particles.forEach(function(p){
+    p.x+=p.vx;p.y+=p.vy;
+    if(p.x<0||p.x>bg.width)p.vx*=-1; if(p.y<0||p.y>bg.height)p.vy*=-1;
+    ctx.fillStyle=p.c;ctx.globalAlpha=.75;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill();
+  });
+  ctx.globalAlpha=1;
+  drawHero(now);
+}
+/* Wire up */
+document.querySelectorAll("[data-k]").forEach(function(el){
+  el.addEventListener("input",update);el.addEventListener("change",update);
+});
+$("langBtn").onclick=function(){setLang(lang==="ar"?"en":"ar");};
+$("expCsv").onclick=function(){doExport("csv");};
+$("expJson").onclick=function(){doExport("json");};
+$("csvAnalyze").onclick=function(){csvSynthetic=false;$("csvBadge").style.display="none";analyzeCsv();};
+$("csvSample").onclick=function(){
+  $("csvText").value=syntheticSample();csvSynthetic=true;
+  $("csvBadge").style.display="inline-block";analyzeCsv();
+};
+$("sabBtn").onclick=function(){
+  var p=$("sabPanel");p.classList.toggle("on");
+  $("sabBtn").setAttribute("aria-expanded",p.classList.contains("on")?"true":"false");
+  if(p.classList.contains("on"))$("sabInput").focus();
+  if(p.classList.contains("on")&&!$("sabMsgs").children.length)
+    sabAdd(T("أهلاً! أنا صابونة AI. اسألني عن إجهاد الجدار، المضخة، المطرقة المائية، الوعاء أو الكلال — أجيب من بياناتك الحية، والأسئلة العامة عبر خدمة صابونة.",
+             "Hi! I am Sabouna AI. Ask me about wall stress, the pump, water hammer, the vessel or fatigue — I answer from your live data, and general questions via the Sabouna service."),"bot");
+};
+function closeSab(){$("sabPanel").classList.remove("on");
+  $("sabBtn").setAttribute("aria-expanded","false");$("sabBtn").focus();}
+$("sabClose").onclick=closeSab;
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"&&$("sabPanel").classList.contains("on"))closeSab();});
+$("sabSend").onclick=function(){askSab();};
+$("sabInput").addEventListener("keydown",function(e){if(e.key==="Enter")askSab();});
+function moveEyes(x,y){
+  if(reduced)return;
+  var btn=$("sabBtn"),r=btn.getBoundingClientRect(),
+      cx=r.left+r.width/2,cy=r.top+r.height/2,
+      ang=Math.atan2(y-cy,x-cx),d=3.4;
+  btn.querySelectorAll(".pupil").forEach(function(p){
+    p.style.transform="translate("+(Math.cos(ang)*d)+"px,"+(Math.sin(ang)*d)+"px)";});
+  var glow=$("mzGlow");glow.style.left=x+"px";glow.style.top=y+"px";
+}
+document.addEventListener("pointermove",function(e){moveEyes(e.clientX,e.clientY);});
+document.addEventListener("pointerdown",function(e){moveEyes(e.clientX,e.clientY);});
+document.addEventListener("touchmove",function(e){
+  if(e.touches[0])moveEyes(e.touches[0].clientX,e.touches[0].clientY);},{passive:true});
+window.addEventListener("scroll",function(){
+  var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
+  $("mzScroll").style.width=(max>0?(h.scrollTop/max*100):0)+"%";
+},{passive:true});
+window.addEventListener("resize",function(){if(lastS&&lastR)render(lastS,lastR);});
+document.querySelectorAll("[data-k]").forEach(function(el){
+  var k=el.getAttribute("data-k"); el.id="f_"+k;
+  var lab=el.closest(".f")?el.closest(".f").querySelector("label"):null;
+  if(lab)lab.setAttribute("for",el.id);
+});
+var csvLab=document.querySelector('label[data-ar="بيانات CSV"]');
+if(csvLab)csvLab.setAttribute("for","csvText");
+buildQuick();
+$("sabInput").placeholder="اسأل صابونة عن المختبر أو أي سؤال عام…";
+update();
+logEvent("بدأ LAB 68 — لوحة 14 مؤشراً حية","LAB 68 started — 14 live KPIs");
+if(reduced){drawHero(performance.now());}
+else requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
